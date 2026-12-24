@@ -1,0 +1,9 @@
+Package: zcmd
+Version: 2.0-1
+Depends: libc, zcfg, libpthread, libzyutil, libzcfg_msg, libzos, libzlog, libzcmd_tool, libopenssl1
+Source: package/opal/private/zyxel/zcmd
+SourceName: zcmd
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 159637
+Description:  ZyXEL Configuration Management Daemon

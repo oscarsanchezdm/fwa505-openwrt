@@ -1,0 +1,30 @@
+#!/bin/sh
+
+case "$1" in
+        start)
+			# [O2SK][eITS#250300921][O2SK] SIM provisioning via RAN
+			
+			echo "### [GET] STKPCI, BIP(SIM relative feature) ###..." > /dev/console
+			/usr/bin/mipc_wan_cli --at_cmd AT+EINFO? > /dev/console
+			
+			# SET
+			echo "### [SET] STKPCI, BIP(SIM relative feature) [32] ###..." > /dev/console
+			/usr/bin/mipc_wan_cli --at_cmd AT+EINFO=32 > /dev/console
+
+
+			# CHECK
+			echo "### [GET] STKPCI, BIP(SIM relative feature) ###..." > /dev/console
+			/usr/bin/mipc_wan_cli --at_cmd AT+EINFO? > /dev/console
+
+			# Set ESBP to avoid can not correct set AT+ERAT issue.
+                        echo "### [SET] SBP_ENS_RAT_BALANCING ###..." > /dev/console
+			/usr/bin/mipc_wan_cli --at_cmd AT+ESBP=5,\"SBP_ENS_RAT_BALANCING\",0  > /dev/console
+
+			exit 0
+			;;
+        *)
+			echo "$0: unrecognized option $1"
+			exit 1
+			;;
+esac
+

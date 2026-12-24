@@ -1,0 +1,9 @@
+Package: netopeer-debug
+Version: 1.0
+Depends: libc, zld-files, libopenssl1, libnetconf, netopeer-watchdog
+Source: package/opal/private/zyxel/nebula-cpe-pkg/netopeer-debug
+SourceName: netopeer-debug
+Section: opt
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 12651
+Description:  Nebula debug

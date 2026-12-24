@@ -1,0 +1,9 @@
+Package: redirect_console
+Version: 1
+Depends: libc
+Source: package/opal/private/zyxel/redirect_console
+SourceName: redirect_console
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 2403
+Description:  Redirece Console

@@ -1,0 +1,3 @@
+/lib/modules/4.19.205/xt_string.ko
+/lib/modules/4.19.205/xt_bpf.ko
+/etc/modules.d/ipt-filter

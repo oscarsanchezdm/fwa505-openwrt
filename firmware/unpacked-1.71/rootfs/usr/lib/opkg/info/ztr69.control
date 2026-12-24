@@ -1,0 +1,9 @@
+Package: ztr69
+Version: 1.0-1
+Depends: libc, libpthread, clinkc, libexpat, openssl-util, libuuid1
+Source: package/opal/private/zyxel/ztr69
+SourceName: ztr69
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 134326
+Description:  ZyXEL TR-069 Daemon

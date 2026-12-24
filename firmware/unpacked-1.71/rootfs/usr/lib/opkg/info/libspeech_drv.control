@@ -1,0 +1,9 @@
+Package: libspeech_drv
+Version: 1
+Depends: libc, libaudioparamparser
+Source: package/mtk/system/audio/libspeech_drv
+SourceName: libspeech_drv
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 242382
+Description:  speech driver controled by audio ctrl service

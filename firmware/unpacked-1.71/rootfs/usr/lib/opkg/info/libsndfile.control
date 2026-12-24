@@ -1,0 +1,13 @@
+Package: libsndfile
+Version: 1.0.26-2
+Depends: libc
+Source: package/libs/libsndfile
+SourceName: libsndfile
+License: LGPLv2.1
+LicenseFiles: COPYING
+Section: libs
+Maintainer: Peter Wagner <tripolar@gmx.at>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 161490
+Description:  libsndfile is a library of C routines for reading and writing files
+ containing sampled audio data.

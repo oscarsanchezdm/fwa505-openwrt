@@ -1,0 +1,12 @@
+Package: kmod-ipt-nat
+Version: 4.19.205-1
+Depends: kernel (=4.19.205-1-a65a362345b095765d1d379d2a7859b5), kmod-ipt-core, kmod-nf-nat
+Source: package/kernel/linux
+SourceName: kmod-ipt-nat
+License: GPL-2.0
+Section: kernel
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 6381
+Description:  Netfilter (IPv4) kernel modules for basic NAT targets
+ Includes:
+ - MASQUERADE

@@ -1,0 +1,9 @@
+Package: zyMAPSteer
+Version: 1.0-1
+Depends: libc, libzcfg_msg, libzyuitimer, zyMAPLog, libzcfg_fe_rdm_struct, libzcfg_fe_rdm_string, libzcmd_tool
+Source: package/opal/private/zyxel/zyMAPSteer
+SourceName: zyMAPSteer
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 97048
+Description:  Zyxel steering logic under EasyMesh

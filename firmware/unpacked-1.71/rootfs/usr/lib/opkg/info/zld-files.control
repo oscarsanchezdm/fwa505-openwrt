@@ -1,0 +1,9 @@
+Package: zld-files
+Version: 1.0
+Depends: libc
+Source: package/opal/private/zyxel/nebula-cpe-pkg/zld-files
+SourceName: zld-files
+Section: opt
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 636
+Description:  ZLD essential files.

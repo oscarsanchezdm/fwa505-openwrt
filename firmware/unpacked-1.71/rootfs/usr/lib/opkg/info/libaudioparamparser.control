@@ -1,0 +1,9 @@
+Package: libaudioparamparser
+Version: 1
+Depends: libc, libstdcpp6, libxml2, uci, libuci20130104
+Source: package/mtk/system/audio/audio-xml-parser
+SourceName: libaudioparamparser
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 154647
+Description:  An program to query info from audio mixer control

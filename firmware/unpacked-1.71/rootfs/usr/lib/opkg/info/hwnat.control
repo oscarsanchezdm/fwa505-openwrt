@@ -1,0 +1,9 @@
+Package: hwnat
+Version: 1
+Depends: libc
+Source: package/mtk/utils/gateway/hw_nat
+SourceName: hwnat
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 8826
+Description:  An program to query info from hwnat driver

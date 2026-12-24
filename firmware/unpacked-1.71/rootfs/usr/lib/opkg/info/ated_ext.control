@@ -1,0 +1,9 @@
+Package: ated_ext
+Version: 2
+Depends: libc
+Source: package/mtk/system/wlan_daemon/ated_ext
+SourceName: ated_ext
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 15410
+Description:  ated_ext Daemon

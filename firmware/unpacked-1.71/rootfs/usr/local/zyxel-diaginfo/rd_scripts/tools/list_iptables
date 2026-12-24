@@ -1,0 +1,2 @@
+#!/bin/sh
+cat /proc/net/ip_tables_names  | while read name; do echo iptable $name; echo ===========================; iptables -t $name -L -nv; echo; done

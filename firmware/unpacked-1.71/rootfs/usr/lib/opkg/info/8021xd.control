@@ -1,0 +1,9 @@
+Package: 8021xd
+Version: 1.0
+Depends: libc
+Source: package/mtk/system/wlan_daemon/802.1x
+SourceName: 8021xd
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 68240
+Description:  802.1X Daemon

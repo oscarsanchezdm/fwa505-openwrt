@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:device-positioning="http://yang.dev.zyxel.com/ns/nebula/cpe/device-positioning" name="device-positioning">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/cpe/device-positioning"/>
+  <prefix value="device-positioning"/>
+  <organization>
+    <text>Zyxel Communications Corporation</text>
+  </organization>
+  <revision date="2021-05-21">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <container name="device-positioning">
+    <config value="false"/>
+    <leaf name="latitude">
+      <type name="decimal64">
+        <fraction-digits value="16"/>
+      </type>
+    </leaf>
+    <leaf name="longitude">
+      <type name="decimal64">
+        <fraction-digits value="16"/>
+      </type>
+    </leaf>
+  </container>
+</module>

@@ -1,0 +1,10 @@
+Package: collectd-mod-iwinfo
+Version: 5.11.0-1
+Depends: libc, collectd, libiwinfo20181126
+Source: package/utils/collectd
+SourceName: collectd-mod-iwinfo
+Section: utils
+Maintainer: Jo-Philipp Wich <jo@mein.io>, Hannu Nyman <hannu.nyman@iki.fi>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 4673
+Description:  libiwinfo wireless statistics plugin

@@ -1,0 +1,9 @@
+Package: dpm
+Version: 1.0
+Depends: libc
+Source: package/mtk/firmware/dpm_img_mt6890
+SourceName: dpm
+Section: opt
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 105
+Description:  DPM is the dram power management module for MTK chipset

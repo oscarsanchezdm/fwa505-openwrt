@@ -1,0 +1,21 @@
+#!/bin/sh /etc/rc.common
+
+START=95
+USE_PROCD=1
+
+start_service() {
+
+	ubus call system watchdog '{"magicclose": true}'
+	ubus call system watchdog '{"stop": true}'
+
+	procd_open_instance
+	procd_set_param command /usr/bin/mtk_monitor_hang 30000 120
+	procd_set_param respawn
+	procd_close_instance
+}
+
+stop_service() {
+	killall -10 mtk_monitor_hang
+	ubus call system watchdog '{"magicclose": false}'
+	ubus call system watchdog '{"stop": false}'
+}

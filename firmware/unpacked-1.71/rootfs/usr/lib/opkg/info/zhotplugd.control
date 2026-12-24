@@ -1,0 +1,9 @@
+Package: zhotplugd
+Version: 1.0-1
+Depends: libc, zcmd
+Source: package/opal/private/zyxel/zhotplugd
+SourceName: zhotplugd
+Section: usb
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 11716
+Description:  ZyXEL USB hotplug daemon

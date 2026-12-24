@@ -1,0 +1,9 @@
+Package: zy1905
+Version: 3.0-1
+Depends: libc, zcmd, zyMAPLog, libzcfg_fe_rdm_struct, libzcfg_fe_rdm_access, libzcfg_msg, libzcfg_fe_dal, libzcfg_fe_rdm_string, libzcfg_fe_schema, libzcfg_fe_tr98
+Source: package/opal/private/zyxel/zy1905
+SourceName: zy1905
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 53385
+Description:  zy1905

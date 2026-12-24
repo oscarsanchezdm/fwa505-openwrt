@@ -1,0 +1,9 @@
+Package: libzyenckey
+Version: 1.0-1
+Depends: libc
+Source: package/opal/private/zyxel/libzyenckey
+SourceName: libzyenckey
+Section: private
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 1427
+Description:  ZyXEL key library for encrypt/decrypt

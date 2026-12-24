@@ -1,0 +1,33 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2013-2014 OpenWrt.org
+
+## Script to bring up all rc3.d (OPAL's application script, zcmd, zyledctl, etc)
+## Note: Output will be consumed by /etc/rc.common
+
+START=99
+
+COREDUMP_DIR=/tmp/coredump
+
+start() {
+	echo "COREDUMP_DIRD=$COREDUMP_DIR" > /dev/console
+	mkdir -p $COREDUMP_DIR
+	### set global coredump total size, avoid system memory all comsumed by coredump
+	mount -t tmpfs -o size=64m coredump $COREDUMP_DIR
+
+	echo "COREDUMP ulimit -c unlimited" > /dev/console
+	ulimit -c unlimited
+	echo "$COREDUMP_DIR/core.%e.%p" > /proc/sys/kernel/core_pattern
+
+	echo "[Start] Run all rc3.d scripts" > /dev/console
+	for i in /etc/rc3.d/S*; do
+		echo "Running $i..." > /dev/console
+		$i start > /dev/console
+	done
+
+	## post.sh is project dependent. you should fine-tune this file for your project / platform.
+	if [ -f /sbin/post.sh ]; then
+		echo "POST file exists -- will run later" > /dev/console
+		/sbin/post.sh &
+	fi
+	echo "end of zz_rc3init..." > /dev/console
+}

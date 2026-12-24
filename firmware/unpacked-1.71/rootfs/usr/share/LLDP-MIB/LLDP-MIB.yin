@@ -1,0 +1,1024 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:lldp-mib="urn:ietf:params:xml:ns:yang:smiv2:LLDP-MIB" xmlns:yang="urn:ietf:params:xml:ns:yang:ietf-yang-types" name="LLDP-MIB">
+  <namespace uri="urn:ietf:params:xml:ns:yang:smiv2:LLDP-MIB"/>
+  <prefix value="lldp-mib"/>
+  <import module="ietf-yang-types">
+    <prefix value="yang"/>
+  </import>
+  <organization>
+    <text>ZyXEL Communications Corporation</text>
+  </organization>
+  <description>
+    <text>This module defines the data model for LLDP configuration, statistics, local system data and remote systems data components.</text>
+  </description>
+  <revision date="2015-07-09">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <typedef name="LldpChassisIdSubtype">
+    <type name="enumeration">
+      <enum name="chassisComponent">
+        <value value="1"/>
+      </enum>
+      <enum name="interfaceAlias">
+        <value value="2"/>
+      </enum>
+      <enum name="portComponent">
+        <value value="3"/>
+      </enum>
+      <enum name="macAddress">
+        <value value="4"/>
+      </enum>
+      <enum name="networkAddress">
+        <value value="5"/>
+      </enum>
+      <enum name="interfaceName">
+        <value value="6"/>
+      </enum>
+      <enum name="local">
+        <value value="7"/>
+      </enum>
+    </type>
+    <description>
+      <text>This TC describes the source of a chassis identifier.</text>
+    </description>
+  </typedef>
+  <typedef name="LldpChassisId">
+    <type name="binary">
+      <length value="1..255"/>
+    </type>
+    <description>
+      <text>This TC describes the format of a chassis identifier string.</text>
+    </description>
+  </typedef>
+  <typedef name="LldpPortIdSubtype">
+    <type name="enumeration">
+      <enum name="interfaceAlias">
+        <value value="1"/>
+      </enum>
+      <enum name="portComponent">
+        <value value="2"/>
+      </enum>
+      <enum name="macAddress">
+        <value value="3"/>
+      </enum>
+      <enum name="networkAddress">
+        <value value="4"/>
+      </enum>
+      <enum name="interfaceName">
+        <value value="5"/>
+      </enum>
+      <enum name="agentCircuitId">
+        <value value="6"/>
+      </enum>
+      <enum name="local">
+        <value value="7"/>
+      </enum>
+    </type>
+    <description>
+      <text>This TC describes the source of a particular type of port identifier used in the LLDP MIB.
+interfaceAlias(1)-a port identifier based on the ifAlias MIB object, defined in IETF RFC 2863.
+portComponent(2)-a port identifier based on the value of entPhysicalAlias for a port component, within the containing chassis.
+macAddress(3)-a port identifierm based on a unicast source address, which has been detected by the agent and associated with a particular port.
+networkAddress(4)-a port identifier based on a network address, detected by the agent and associated with a particular port.
+interfaceName(5)-a port identifier based on the ifName MIB object.
+agentCircuitId(6)-a port identifier based on the agent-local identifier of the circuit, detected by the agent and associated with a particular port.
+local(7)-a port identifier based on a value locally assigned.</text>
+    </description>
+  </typedef>
+  <typedef name="LldpPortId">
+    <type name="binary">
+      <length value="1..255"/>
+    </type>
+    <description>
+      <text>This TC describes the format of a port identifier string.</text>
+    </description>
+  </typedef>
+  <typedef name="LldpManAddrIfSubtype">
+    <type name="enumeration">
+      <enum name="unknown">
+        <value value="1"/>
+      </enum>
+      <enum name="ifIndex">
+        <value value="2"/>
+      </enum>
+      <enum name="systemPortNumber">
+        <value value="3"/>
+      </enum>
+    </type>
+    <description>
+      <text>This TC describes the basis of a particular type of interface associated with the management address.
+unknown(1)-the case where the interface is not known.
+    ifIndex(2)-interface identifier based on the ifIndex MIB object.
+systemPortNumber(3)-interface identifier based on the system port numbering convention.</text>
+    </description>
+  </typedef>
+  <typedef name="LldpManAddress">
+    <type name="binary">
+      <length value="1..31"/>
+    </type>
+    <description>
+      <text>The value of a management address associated with the LLDP agent that may be used to reach higher layer entities to assist discovery by network management.</text>
+    </description>
+  </typedef>
+  <typedef name="LldpSystemCapabilitiesMap">
+    <type name="bits">
+      <bit name="other">
+        <position value="0"/>
+      </bit>
+      <bit name="repeater">
+        <position value="1"/>
+      </bit>
+      <bit name="bridge">
+        <position value="2"/>
+      </bit>
+      <bit name="wlanAccessPoint">
+        <position value="3"/>
+      </bit>
+      <bit name="router">
+        <position value="4"/>
+      </bit>
+      <bit name="telephone">
+        <position value="5"/>
+      </bit>
+      <bit name="docsisCableDevice">
+        <position value="6"/>
+      </bit>
+      <bit name="stationOnly">
+        <position value="7"/>
+      </bit>
+    </type>
+    <description>
+      <text>This TC describes the system capabilities.
+other(0)-that the system has capabilities other than those listed below.
+repeater(1)-that the system has repeater capability.
+bridge(2)-that the system has bridge capability.
+wlanAccessPoint(3)-that the system has WLAN access point capability.
+router(4)-that the system has router capability.
+telephone(5)-that the system has telephone capability.
+docsisCableDevice(6)-that the system has DOCSIS Cable Device capability (IETF RFC 2669 &amp; 2670).
+stationOnly(7)-that the system has only station capability and nothing else.</text>
+    </description>
+  </typedef>
+  <typedef name="LldpPortNumber">
+    <type name="int32">
+      <range value="1..4096"/>
+    </type>
+    <description>
+      <text>Each port contained in the chassis is uniquely identified by a port number.</text>
+    </description>
+  </typedef>
+  <typedef name="LldpPortList">
+    <type name="binary">
+      <length value="0..512"/>
+    </type>
+    <description>
+      <text>Each octet within this value specifies a set of eight ports, with the first octet specifying ports 1 through 8, the second octet specifying ports 9 through 16, etc.</text>
+    </description>
+  </typedef>
+  <container name="lldpConfiguration">
+    <leaf name="lldpMessageTxInterval">
+      <type name="int32">
+        <range value="5..32768"/>
+      </type>
+      <units name="seconds"/>
+      <config value="true"/>
+      <description>
+        <text>The interval at which LLDP frames are transmitted on behalf of this LLDP agent. The default value for lldpMessageTxInterval object is 30 seconds.</text>
+      </description>
+    </leaf>
+    <leaf name="lldpMessageTxHoldMultiplier">
+      <type name="int32">
+        <range value="2..10"/>
+      </type>
+      <config value="true"/>
+      <description>
+        <text>The time-to-live value expressed as a multiple of the lldpMessageTxInterval object.</text>
+      </description>
+    </leaf>
+    <leaf name="lldpReinitDelay">
+      <type name="int32">
+        <range value="1..10"/>
+      </type>
+      <units name="seconds"/>
+      <config value="true"/>
+      <description>
+        <text>The lldpReinitDelay indicates the delay from when lldpPortConfigAdminStatus object of a particular port becomes 'disabled' until re-initialization will be attempted. The default value for lldpReintDelay object is two seconds.</text>
+      </description>
+    </leaf>
+    <leaf name="lldpTxDelay">
+      <type name="int32">
+        <range value="1..8192"/>
+      </type>
+      <units name="seconds"/>
+      <config value="true"/>
+      <description>
+        <text>The lldpTxDelay indicates the delay between successive LLDP frame transmissions initiated by value/status changes in the LLDP local systems MIB.</text>
+      </description>
+    </leaf>
+    <leaf name="lldpNotificationInterval">
+      <type name="int32">
+        <range value="5..3600"/>
+      </type>
+      <units name="seconds"/>
+      <config value="true"/>
+      <description>
+        <text>This object controls the transmission of LLDP notifications.</text>
+      </description>
+    </leaf>
+    <list name="lldpPortConfigEntry">
+      <key value="lldpPortConfigPortNum"/>
+      <description>
+        <text>LLDP configuration information for a particular port.</text>
+      </description>
+      <leaf name="lldpPortConfigPortNum">
+        <type name="lldp-mib:LldpPortNumber"/>
+        <description>
+          <text>The index value used to identify the port component associated with this entry.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpPortConfigAdminStatus">
+        <type name="enumeration">
+          <enum name="txOnly">
+            <value value="1"/>
+          </enum>
+          <enum name="rxOnly">
+            <value value="2"/>
+          </enum>
+          <enum name="txAndRx">
+            <value value="3"/>
+          </enum>
+          <enum name="disabled">
+            <value value="4"/>
+          </enum>
+        </type>
+        <config value="true"/>
+        <description>
+          <text>The administratively desired status of the local LLDP agent.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpPortConfigNotificationEnable">
+        <type name="enumeration">
+          <enum name="true">
+            <value value="1"/>
+          </enum>
+          <enum name="false">
+            <value value="2"/>
+          </enum>
+        </type>
+        <config value="true"/>
+        <description>
+          <text>The lldpPortConfigNotificationEnable controls, on a per port basis,  whether or not notifications from the agent are enabled.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpPortConfigTLVsTxEnable">
+        <type name="bits">
+          <bit name="portDesc">
+            <position value="0"/>
+          </bit>
+          <bit name="sysName">
+            <position value="1"/>
+          </bit>
+          <bit name="sysDesc">
+            <position value="2"/>
+          </bit>
+          <bit name="sysCap">
+            <position value="3"/>
+          </bit>
+        </type>
+        <config value="true"/>
+        <description>
+          <text>The lldpPortConfigTLVsTxEnable, defined as a bitmap.
+portDesc(0)-that LLDP agent should transmit Port Description TLV.
+sysName(1)-that LLDP agent should transmit System Name TLV.
+sysDesc(2)-that LLDP agent should transmit System Description TLV.
+sysCap(3)-that LLDP agent should transmit System Capabilities TLV.</text>
+        </description>
+      </leaf>
+    </list>
+  </container>
+  <container name="lldpStatistics">
+    <leaf name="epoch">
+      <description>
+        <text>The 64-bit Epoch time when the data is accessed</text>
+      </description>
+      <type name="uint64"/>
+    </leaf>
+    <leaf name="lldpStatsRemTablesLastChangeTime">
+      <type name="yang:timestamp"/>
+      <config value="false"/>
+      <description>
+        <text>The value of sysUpTime object at the time an entry is created, modified, or deleted in the in tables associated with the lldpRemoteSystemsData objects and all LLDP extension objects associated with remote systems.</text>
+      </description>
+    </leaf>
+    <leaf name="lldpStatsRemTablesInserts">
+      <type name="yang:gauge32"/>
+      <units name="table entries"/>
+      <config value="false"/>
+      <description>
+        <text>The number of times the complete set of information advertised by a particular MSAP has been inserted into tables contained in lldpRemoteSystemsData and lldpExtensions objects.</text>
+      </description>
+    </leaf>
+    <leaf name="lldpStatsRemTablesDeletes">
+      <type name="yang:gauge32"/>
+      <units name="table entries"/>
+      <config value="false"/>
+      <description>
+        <text>The number of times the complete set of information advertised by a particular MSAP has been deleted from tables contained in lldpRemoteSystemsData and lldpExtensions objects.</text>
+      </description>
+    </leaf>
+    <leaf name="lldpStatsRemTablesDrops">
+      <type name="yang:gauge32"/>
+      <units name="table entries"/>
+      <config value="false"/>
+      <description>
+        <text>The number of times the complete set of information advertised by a particular MSAP could not be entered into tables contained in lldpRemoteSystemsData and lldpExtensions objects because of insufficient resources.</text>
+      </description>
+    </leaf>
+    <leaf name="lldpStatsRemTablesAgeouts">
+      <type name="yang:gauge32"/>
+      <config value="false"/>
+      <description>
+        <text>The number of times the complete set of information advertised by a particular MSAP has been deleted from tables contained in lldpRemoteSystemsData and lldpExtensions objects because the information timeliness interval has expired.</text>
+      </description>
+    </leaf>
+    <list name="lldpStatsTxPortEntry">
+      <key value="lldpStatsTxPortNum"/>
+      <description>
+        <text>LLDP frame transmission statistics for a particular port. The port must be contained in the same chassis as the LLDP agent.</text>
+      </description>
+      <leaf name="lldpStatsTxPortNum">
+        <type name="lldp-mib:LldpPortNumber"/>
+        <description>
+          <text>The index value used to identify the port component associated with this entry.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpStatsTxPortFramesTotal">
+        <type name="yang:counter32"/>
+        <config value="false"/>
+        <description>
+          <text>The number of LLDP frames transmitted by this LLDP agent on the indicated port.</text>
+        </description>
+      </leaf>
+    </list>
+    <list name="lldpStatsRxPortEntry">
+      <key value="lldpStatsRxPortNum"/>
+      <description>
+        <text>LLDP frame reception statistics for a particular port. The port must be contained in the same chassis as the LLDP agent.</text>
+      </description>
+      <leaf name="lldpStatsRxPortNum">
+        <type name="lldp-mib:LldpPortNumber"/>
+        <description>
+          <text>The index value used to identify the port component associated with this entry.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpStatsRxPortFramesDiscardedTotal">
+        <type name="yang:counter32"/>
+        <config value="false"/>
+        <description>
+          <text>The number of LLDP frames received by this LLDP agent on the indicated port, and then discarded for any reason.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpStatsRxPortFramesErrors">
+        <type name="yang:counter32"/>
+        <config value="false"/>
+        <description>
+          <text>The number of invalid LLDP frames received by this LLDP agent on the indicated port, while this LLDP agent is enabled.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpStatsRxPortFramesTotal">
+        <type name="yang:counter32"/>
+        <config value="false"/>
+        <description>
+          <text>The number of valid LLDP frames received by this LLDP agent on the indicated port, while this LLDP agent is enabled.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpStatsRxPortTLVsDiscardedTotal">
+        <type name="yang:counter32"/>
+        <config value="false"/>
+        <description>
+          <text>The number of LLDP TLVs discarded for any reason by this LLDP agent on the indicated port.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpStatsRxPortTLVsUnrecognizedTotal">
+        <type name="yang:counter32"/>
+        <config value="false"/>
+        <description>
+          <text>The number of LLDP TLVs received on the given port that are not recognized by this LLDP agent on the indicated port.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpStatsRxPortAgeoutsTotal">
+        <type name="yang:gauge32"/>
+        <config value="false"/>
+        <description>
+          <text>The counter that represents the number of age-outs that occurred on a given port.</text>
+        </description>
+      </leaf>
+    </list>
+  </container>
+  <container name="lldpLocalSystemData">
+    <leaf name="epoch">
+      <description>
+        <text>The 64-bit Epoch time when the data is accessed</text>
+      </description>
+      <type name="uint64"/>
+    </leaf>
+    <leaf name="lldpLocChassisIdSubtype">
+      <type name="lldp-mib:LldpChassisIdSubtype"/>
+      <config value="false"/>
+      <description>
+        <text>The type of encoding used to identify the chassis associated with the local system.</text>
+      </description>
+    </leaf>
+    <leaf name="lldpLocChassisId">
+      <type name="lldp-mib:LldpChassisId"/>
+      <config value="false"/>
+      <description>
+        <text>The string value used to identify the chassis component associated with the local system.</text>
+      </description>
+    </leaf>
+    <leaf name="lldpLocSysName">
+      <type name="string">
+        <length value="0..255"/>
+        <pattern value=".{0,255}"/>
+      </type>
+      <config value="false"/>
+      <description>
+        <text>The string value used to identify the system name of the local system.</text>
+      </description>
+    </leaf>
+    <leaf name="lldpLocSysDesc">
+      <type name="string">
+        <length value="0..255"/>
+        <pattern value=".{0,255}"/>
+      </type>
+      <config value="false"/>
+      <description>
+        <text>The string value used to identify the system description of the local system.</text>
+      </description>
+    </leaf>
+    <leaf name="lldpLocSysCapSupported">
+      <type name="lldp-mib:LldpSystemCapabilitiesMap"/>
+      <config value="false"/>
+      <description>
+        <text>The bitmap value used to identify which system capabilities are supported on the local system.</text>
+      </description>
+    </leaf>
+    <leaf name="lldpLocSysCapEnabled">
+      <type name="lldp-mib:LldpSystemCapabilitiesMap"/>
+      <config value="false"/>
+      <description>
+        <text>The bitmap value used to identify which system capabilities are enabled on the local system.</text>
+      </description>
+    </leaf>
+    <list name="lldpLocPortEntry">
+      <key value="lldpLocPortNum"/>
+      <description>
+        <text>Information about a particular port component. Entries may be created and deleted in this table by the agent.</text>
+      </description>
+      <leaf name="lldpLocPortNum">
+        <type name="lldp-mib:LldpPortNumber"/>
+        <description>
+          <text>The index value used to identify the port component associated with this entry.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpLocPortIdSubtype">
+        <type name="lldp-mib:LldpPortIdSubtype"/>
+        <config value="false"/>
+        <description>
+          <text>The type of port identifier encoding used in the associated lldpLocPortId object.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpLocPortId">
+        <type name="lldp-mib:LldpPortId"/>
+        <config value="false"/>
+        <description>
+          <text>The string value used to identify the port component associated with a given port in the local system.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpLocPortDesc">
+        <type name="string">
+          <length value="0..255"/>
+          <pattern value=".{0,255}"/>
+        </type>
+        <config value="false"/>
+        <description>
+          <text>The string value used to identify the 802 LAN station's port description associated with the local system.</text>
+        </description>
+      </leaf>
+    </list>
+    <list name="lldpLocManAddrEntry">
+      <key value="lldpLocManAddrSubtype lldpLocManAddr"/>
+      <description>
+        <text>Management address information about a particular chassis component.  There may be multiple management addresses configured on the system identified by a particular lldpLocChassisId.</text>
+      </description>
+      <leaf name="lldpLocManAddrSubtype">
+        <type name="enumeration">
+          <enum name="other">
+            <value value="0"/>
+          </enum>
+          <enum name="ipV4">
+            <value value="1"/>
+          </enum>
+          <enum name="ipV6">
+            <value value="2"/>
+          </enum>
+          <enum name="nsap">
+            <value value="3"/>
+          </enum>
+          <enum name="hdlc">
+            <value value="4"/>
+          </enum>
+          <enum name="bbn1822">
+            <value value="5"/>
+          </enum>
+          <enum name="all802">
+            <value value="6"/>
+          </enum>
+          <enum name="e163">
+            <value value="7"/>
+          </enum>
+          <enum name="e164">
+            <value value="8"/>
+          </enum>
+          <enum name="f69">
+            <value value="9"/>
+          </enum>
+          <enum name="x121">
+            <value value="10"/>
+          </enum>
+          <enum name="ipx">
+            <value value="11"/>
+          </enum>
+          <enum name="appletalk">
+            <value value="12"/>
+          </enum>
+          <enum name="decnetIV">
+            <value value="13"/>
+          </enum>
+          <enum name="banyanVines">
+            <value value="14"/>
+          </enum>
+          <enum name="e164withNsap">
+            <value value="15"/>
+          </enum>
+          <enum name="dns">
+            <value value="16"/>
+          </enum>
+          <enum name="distinguishedname">
+            <value value="17"/>
+          </enum>
+          <enum name="asnumber">
+            <value value="18"/>
+          </enum>
+          <enum name="xtpoveripv4">
+            <value value="19"/>
+          </enum>
+          <enum name="xtpoveripv6">
+            <value value="20"/>
+          </enum>
+          <enum name="xtpnativemodextp">
+            <value value="21"/>
+          </enum>
+          <enum name="reserved">
+            <value value="65535"/>
+          </enum>
+        </type>
+        <description>
+          <text>The type of management address identifier encoding used in the associated lldpLocManagmentAddr object.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpLocManAddr">
+        <type name="lldp-mib:LldpManAddress"/>
+        <description>
+          <text>The string value used to identify the management address component associated with the local system.  The purpose of this address is to contact the management entity.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpLocManAddrLen">
+        <type name="int32"/>
+        <config value="false"/>
+        <description>
+          <text>The total length of the management address subtype and the management address fields in LLDPDUs transmitted by the local LLDP agent.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpLocManAddrIfSubtype">
+        <type name="lldp-mib:LldpManAddrIfSubtype"/>
+        <config value="false"/>
+        <description>
+          <text>The enumeration value that identifies the interface numbering method used for defining the interface number, associated with the local system.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpLocManAddrIfId">
+        <type name="int32"/>
+        <config value="false"/>
+        <description>
+          <text>The integer value used to identify the interface number regarding the management address component associated with the local system.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpLocManAddrOID">
+        <type name="yang:object-identifier"/>
+        <config value="false"/>
+        <description>
+          <text>The OID value used to identify the type of hardware component or protocol entity associated with the management address advertised by the local system agent.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpConfigManAddrPortsTxEnable">
+        <type name="lldp-mib:LldpPortList"/>
+        <config value="true"/>
+        <description>
+          <text>A set of ports that are identified by a PortList, in which each port is represented as a bit.</text>
+        </description>
+      </leaf>
+    </list>
+  </container>
+  <container name="lldpRemoteSystemsData">
+    <leaf name="epoch">
+      <description>
+        <text>The 64-bit Epoch time when the data is accessed</text>
+      </description>
+      <type name="uint64"/>
+    </leaf>
+    <list name="lldpRemEntry">
+      <key value="lldpRemTimeMark lldpRemLocalPortNum lldpRemIndex"/>
+      <description>
+        <text>Information about a particular physical network connection. Entries may be created and deleted in this table by the agent, if a physical topology discovery process is active.</text>
+      </description>
+      <leaf name="lldpRemTimeMark">
+        <type name="yang:timeticks"/>
+        <description>
+          <text>A TimeFilter for this entry.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemLocalPortNum">
+        <type name="lldp-mib:LldpPortNumber"/>
+        <description>
+          <text>The index value used to identify the port component associated with this entry.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemIndex">
+        <type name="int32">
+          <range value="1..2147483647"/>
+        </type>
+        <description>
+          <text>This object represents an arbitrary local integer value used by this agent to identify a particular connection instance, unique only for the indicated remote system.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemChassisIdSubtype">
+        <type name="lldp-mib:LldpChassisIdSubtype"/>
+        <config value="false"/>
+        <description>
+          <text>The type of encoding used to identify the chassis associated with the remote system.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemChassisId">
+        <type name="lldp-mib:LldpChassisId"/>
+        <config value="false"/>
+        <description>
+          <text>The string value used to identify the chassis component associated with the remote system.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemPortIdSubtype">
+        <type name="lldp-mib:LldpPortIdSubtype"/>
+        <config value="false"/>
+        <description>
+          <text>The type of port identifier encoding used in the associated lldpRemPortId object.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemPortId">
+        <type name="lldp-mib:LldpPortId"/>
+        <config value="false"/>
+        <description>
+          <text>The string value used to identify the port component associated with the remote system.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemPortDesc">
+        <type name="string">
+          <length value="0..255"/>
+          <pattern value=".{0,255}"/>
+        </type>
+        <config value="false"/>
+        <description>
+          <text>The string value used to identify the description of the given port associated with the remote system.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemSysName">
+        <type name="string">
+          <length value="0..255"/>
+          <pattern value=".{0,255}"/>
+        </type>
+        <config value="false"/>
+        <description>
+          <text>The string value used to identify the system name of the remote system.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemSysDesc">
+        <type name="string">
+          <length value="0..255"/>
+          <pattern value=".{0,255}"/>
+        </type>
+        <config value="false"/>
+        <description>
+          <text>The string value used to identify the system description of the remote system.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemSysCapSupported">
+        <type name="lldp-mib:LldpSystemCapabilitiesMap"/>
+        <config value="false"/>
+        <description>
+          <text>The bitmap value used to identify which system capabilities are supported on the remote system.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemSysCapEnabled">
+        <type name="lldp-mib:LldpSystemCapabilitiesMap"/>
+        <config value="false"/>
+        <description>
+          <text>The bitmap value used to identify which system capabilities are enabled on the remote system.</text>
+        </description>
+      </leaf>
+    </list>
+    <list name="lldpRemManAddrEntry">
+      <key value="lldpRemTimeMark lldpRemLocalPortNum lldpRemIndex lldpRemManAddrSubtype lldpRemManAddr"/>
+      <description>
+        <text>Management address information about a particular chassis component.</text>
+      </description>
+      <leaf name="lldpRemTimeMark">
+        <type name="leafref">
+          <path value="/lldp-mib:lldpRemoteSystemsData/lldp-mib:lldpRemEntry/lldp-mib:lldpRemTimeMark"/>
+        </type>
+        <description>
+          <text>Automagically generated leafref leaf.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemLocalPortNum">
+        <type name="leafref">
+          <path value="/lldp-mib:lldpRemoteSystemsData/lldp-mib:lldpRemEntry/lldp-mib:lldpRemLocalPortNum"/>
+        </type>
+        <description>
+          <text>Automagically generated leafref leaf.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemIndex">
+        <type name="leafref">
+          <path value="/lldp-mib:lldpRemoteSystemsData/lldp-mib:lldpRemEntry/lldp-mib:lldpRemIndex"/>
+        </type>
+        <description>
+          <text>Automagically generated leafref leaf.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemManAddrSubtype">
+        <type name="enumeration">
+          <enum name="other">
+            <value value="0"/>
+          </enum>
+          <enum name="ipV4">
+            <value value="1"/>
+          </enum>
+          <enum name="ipV6">
+            <value value="2"/>
+          </enum>
+          <enum name="nsap">
+            <value value="3"/>
+          </enum>
+          <enum name="hdlc">
+            <value value="4"/>
+          </enum>
+          <enum name="bbn1822">
+            <value value="5"/>
+          </enum>
+          <enum name="all802">
+            <value value="6"/>
+          </enum>
+          <enum name="e163">
+            <value value="7"/>
+          </enum>
+          <enum name="e164">
+            <value value="8"/>
+          </enum>
+          <enum name="f69">
+            <value value="9"/>
+          </enum>
+          <enum name="x121">
+            <value value="10"/>
+          </enum>
+          <enum name="ipx">
+            <value value="11"/>
+          </enum>
+          <enum name="appletalk">
+            <value value="12"/>
+          </enum>
+          <enum name="decnetIV">
+            <value value="13"/>
+          </enum>
+          <enum name="banyanVines">
+            <value value="14"/>
+          </enum>
+          <enum name="e164withNsap">
+            <value value="15"/>
+          </enum>
+          <enum name="dns">
+            <value value="16"/>
+          </enum>
+          <enum name="distinguishedname">
+            <value value="17"/>
+          </enum>
+          <enum name="asnumber">
+            <value value="18"/>
+          </enum>
+          <enum name="xtpoveripv4">
+            <value value="19"/>
+          </enum>
+          <enum name="xtpoveripv6">
+            <value value="20"/>
+          </enum>
+          <enum name="xtpnativemodextp">
+            <value value="21"/>
+          </enum>
+          <enum name="reserved">
+            <value value="65535"/>
+          </enum>
+        </type>
+        <description>
+          <text>The type of management address identifier encoding used in the associated lldpRemManagmentAddr object.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemManAddr">
+        <type name="lldp-mib:LldpManAddress"/>
+        <description>
+          <text>The string value used to identify the management address component associated with the remote system.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemManAddrIfSubtype">
+        <type name="lldp-mib:LldpManAddrIfSubtype"/>
+        <config value="false"/>
+        <description>
+          <text>The enumeration value that identifies the interface numbering method used for defining the interface number, associated with the remote system.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemManAddrIfId">
+        <type name="int32"/>
+        <config value="false"/>
+        <description>
+          <text>The integer value used to identify the interface number regarding the management address component associated with the remote system.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemManAddrOID">
+        <type name="yang:object-identifier"/>
+        <config value="false"/>
+        <description>
+          <text>The OID value used to identify the type of hardware component or protocol entity associated with the management address advertised by the remote system agent.</text>
+        </description>
+      </leaf>
+    </list>
+    <list name="lldpRemUnknownTLVEntry">
+      <key value="lldpRemTimeMark lldpRemLocalPortNum lldpRemIndex lldpRemUnknownTLVType"/>
+      <description>
+        <text>Information about an unrecognized TLV received from a physical network connection.</text>
+      </description>
+      <leaf name="lldpRemTimeMark">
+        <type name="leafref">
+          <path value="/lldp-mib:lldpRemoteSystemsData/lldp-mib:lldpRemEntry/lldp-mib:lldpRemTimeMark"/>
+        </type>
+        <description>
+          <text>Automagically generated leafref leaf.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemLocalPortNum">
+        <type name="leafref">
+          <path value="/lldp-mib:lldpRemoteSystemsData/lldp-mib:lldpRemEntry/lldp-mib:lldpRemLocalPortNum"/>
+        </type>
+        <description>
+          <text>Automagically generated leafref leaf.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemIndex">
+        <type name="leafref">
+          <path value="/lldp-mib:lldpRemoteSystemsData/lldp-mib:lldpRemEntry/lldp-mib:lldpRemIndex"/>
+        </type>
+        <description>
+          <text>Automagically generated leafref leaf.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemUnknownTLVType">
+        <type name="int32">
+          <range value="9..126"/>
+        </type>
+        <description>
+          <text>This object represents the value extracted from the type field of the TLV.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemUnknownTLVInfo">
+        <type name="binary">
+          <length value="0..511"/>
+        </type>
+        <config value="false"/>
+        <description>
+          <text>This object represents the value extracted from the value field of the TLV.</text>
+        </description>
+      </leaf>
+    </list>
+    <list name="lldpRemOrgDefInfoEntry">
+      <key value="lldpRemTimeMark lldpRemLocalPortNum lldpRemIndex lldpRemOrgDefInfoOUI lldpRemOrgDefInfoSubtype lldpRemOrgDefInfoIndex"/>
+      <description>
+        <text>Information about the unrecognized organizationally defined information advertised by the remote system.</text>
+      </description>
+      <leaf name="lldpRemTimeMark">
+        <type name="leafref">
+          <path value="/lldp-mib:lldpRemoteSystemsData/lldp-mib:lldpRemEntry/lldp-mib:lldpRemTimeMark"/>
+        </type>
+        <description>
+          <text>Automagically generated leafref leaf.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemLocalPortNum">
+        <type name="leafref">
+          <path value="/lldp-mib:lldpRemoteSystemsData/lldp-mib:lldpRemEntry/lldp-mib:lldpRemLocalPortNum"/>
+        </type>
+        <description>
+          <text>Automagically generated leafref leaf.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemIndex">
+        <type name="leafref">
+          <path value="/lldp-mib:lldpRemoteSystemsData/lldp-mib:lldpRemEntry/lldp-mib:lldpRemIndex"/>
+        </type>
+        <description>
+          <text>Automagically generated leafref leaf.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemOrgDefInfoOUI">
+        <type name="binary">
+          <length value="3"/>
+        </type>
+        <description>
+          <text>The Organizationally Unique Identifier (OUI), is a 24 bit (three octets) globally unique assigned number referenced by various standards, of the information received from the remote system.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemOrgDefInfoSubtype">
+        <type name="int32">
+          <range value="1..255"/>
+        </type>
+        <description>
+          <text>The integer value used to identify the subtype of the organizationally defined information received from the remote system.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemOrgDefInfoIndex">
+        <type name="int32">
+          <range value="1..2147483647"/>
+        </type>
+        <description>
+          <text>This object represents an arbitrary local integer value used by this agent to identify a particular unrecognized organizationally defined information instance, unique only for the lldpRemOrgDefInfoOUI and lldpRemOrgDefInfoSubtype from the same remote system.</text>
+        </description>
+      </leaf>
+      <leaf name="lldpRemOrgDefInfo">
+        <type name="binary">
+          <length value="0..507"/>
+        </type>
+        <config value="false"/>
+        <description>
+          <text>The string value used to identify the organizationally defined information of the remote system.  The encoding for this object should be as defined for SnmpAdminString TC.</text>
+        </description>
+      </leaf>
+    </list>
+  </container>
+  <notification name="lldpRemTablesChange">
+    <description>
+      <text>A lldpRemTablesChange notification is sent when the value of lldpStatsRemTableLastChangeTime changes.</text>
+    </description>
+    <container name="lldpRemTablesChange-lldpStatsRemTablesInserts">
+      <leaf name="lldpStatsRemTablesInserts">
+        <type name="yang:gauge32"/>
+        <units name="table entries"/>
+        <description>
+          <text>The number of times the complete set of information advertised by a particular MSAP has been inserted into tables contained in lldpRemoteSystemsData and lldpExtensions objects.</text>
+        </description>
+      </leaf>
+    </container>
+    <container name="lldpRemTablesChange-lldpStatsRemTablesDeletes">
+      <leaf name="lldpStatsRemTablesDeletes">
+        <type name="yang:gauge32"/>
+        <units name="table entries"/>
+        <description>
+          <text>The number of times the complete set of information advertised by a particular MSAP has been deleted from tables contained in lldpRemoteSystemsData and lldpExtensions objects.</text>
+        </description>
+      </leaf>
+    </container>
+    <container name="lldpRemTablesChange-lldpStatsRemTablesDrops">
+      <leaf name="lldpStatsRemTablesDrops">
+        <type name="yang:gauge32"/>
+        <units name="table entries"/>
+        <description>
+          <text>The number of times the complete set of information advertised by a particular MSAP could not be entered into tables contained in lldpRemoteSystemsData and lldpExtensions objects because of insufficient resources.</text>
+        </description>
+      </leaf>
+    </container>
+    <container name="lldpRemTablesChange-lldpStatsRemTablesAgeouts">
+      <leaf name="lldpStatsRemTablesAgeouts">
+        <type name="yang:gauge32"/>
+        <description>
+          <text>The number of times the complete set of information advertised by a particular MSAP has been deleted from tables contained in lldpRemoteSystemsData and lldpExtensions objects because the information timeliness interval has expired.</text>
+        </description>
+      </leaf>
+    </container>
+  </notification>
+</module>

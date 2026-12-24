@@ -1,0 +1,12 @@
+Package: libjpeg
+Version: 9c-2
+Depends: libc
+Source: package/libs/libjpeg
+SourceName: libjpeg
+License: IJG
+LicenseFiles: README
+Section: libs
+Maintainer: Jo-Philipp Wich <jo@mein.io>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 105001
+Description:  The Independent JPEG Group's JPEG runtime library

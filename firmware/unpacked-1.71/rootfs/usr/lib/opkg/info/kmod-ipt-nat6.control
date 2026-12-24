@@ -1,0 +1,10 @@
+Package: kmod-ipt-nat6
+Version: 4.19.205-1
+Depends: kernel (=4.19.205-1-a65a362345b095765d1d379d2a7859b5), kmod-ipt-core, kmod-nf-nat6, kmod-ipt-core, kmod-ipt-conntrack, kmod-ipt-core, kmod-ipt-nat, kmod-ipt-core, kmod-ip6tables
+Source: package/kernel/linux
+SourceName: kmod-ipt-nat6
+License: GPL-2.0
+Section: kernel
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 4337
+Description:  Netfilter (IPv6) kernel modules for NAT targets

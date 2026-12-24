@@ -1,0 +1,3 @@
+/etc/modules.d/ebtables-watchers
+/lib/modules/4.19.205/ebt_log.ko
+/lib/modules/4.19.205/ebt_nflog.ko

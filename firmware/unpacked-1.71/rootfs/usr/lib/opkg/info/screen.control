@@ -1,0 +1,13 @@
+Package: screen
+Version: 4.8.0-2
+Depends: libc, libncurses6
+Source: package/utils/screen
+SourceName: screen
+License: GPL-3.0-or-later
+LicenseFiles: COPYING
+Section: utils
+Maintainer: Etienne CHAMPETIER <champetier.etienne@gmail.com>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 189382
+Description:  Screen is a full-screen window manager that multiplexes a physical
+ terminal between several processes, typically interactive shells.

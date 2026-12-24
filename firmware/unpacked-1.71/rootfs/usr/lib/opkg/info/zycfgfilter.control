@@ -1,0 +1,9 @@
+Package: zycfgfilter
+Version: 1.0-1
+Depends: libc, zcfg, libzyutil
+Source: package/opal/private/zyxel/zycfgfilter
+SourceName: zycfgfilter
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 12188
+Description:  ZyXEL Configuration Filter

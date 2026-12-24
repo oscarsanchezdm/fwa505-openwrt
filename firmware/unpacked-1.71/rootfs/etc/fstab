@@ -1,0 +1,9 @@
+# <file system> <mount point> <type> <options> <dump> <pass>
+/dev/ubi1_1 /customer ubifs defaults 0 0
+/dev/ubi1_2 /data ubifs defaults 0 0
+/dev/block/mcf1 /mnt/vendor/mdota jffs2 defaults 0 0
+/dev/block/mcf2 /mnt/vendor/mdota2 jffs2 defaults 0 0
+
+# OPAL integration for log partition
+/dev/ubi1_3 /xlog ubifs defaults 0 0
+

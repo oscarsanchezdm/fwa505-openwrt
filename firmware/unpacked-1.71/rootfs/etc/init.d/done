@@ -1,0 +1,25 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2006 OpenWrt.org
+
+## OPAL integration:
+## This script is used to co-work with modified  package/base-files/files/lib/preinit/80_mount_root
+## 80_mount_root -> force use ramfs
+## done ->  call mount_root again may cause strange behavior (remount overlay again), need skip
+
+START=95
+boot() {
+	
+	echo "OPAL Modified: Skip mount_root to continue use RAMFS" > /dev/kmsg
+	##mount_root done
+	rm -f /sysupgrade.tgz
+	
+
+	# process user commands
+	[ -f /etc/rc.local ] && {
+		sh /etc/rc.local
+	}
+
+	# set leds to normal state
+	. /etc/diag.sh
+	set_state done
+}

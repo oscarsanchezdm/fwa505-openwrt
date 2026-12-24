@@ -1,0 +1,12 @@
+This tree was unpacked from the official FWA505 1.71 package.
+
+Removed:
+- etc/shadow
+- etc/cert/cserver.org.key
+- ras/ubi-rootfs.squashfs, because that image contains the files above
+
+Redacted:
+- etc/config/rpcd password option
+- non-empty WPAPSK values in etc/wireless/mediatek/*.dat
+
+The package passphrase and signing material are not included.

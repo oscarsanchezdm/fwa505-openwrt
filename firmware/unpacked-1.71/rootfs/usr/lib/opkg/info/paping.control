@@ -1,0 +1,9 @@
+Package: paping
+Version: 1.5.5
+Depends: libc, libstdcpp6
+Source: package/opal/private/zyxel/nebula-cpe-pkg/paping
+SourceName: paping
+Section: opt
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 7075
+Description:  Nebula paping Package

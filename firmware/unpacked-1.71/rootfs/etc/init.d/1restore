@@ -1,0 +1,26 @@
+#!/bin/sh /etc/rc.common
+
+START=00
+
+start() {
+	CONFIG_FILE_TAR=/data/sysupgrade.tgz
+	if [ -f $CONFIG_FILE_TAR ]; then
+		#echo "Restore $CONFIG_FILE_TAR" > /dev/kmsg
+		#cd /
+		#tar -xzf $CONFIG_FILE_TAR
+		
+		## OPAL changed: OpenWRT's configuration restore will not be used
+		echo "OPAL:: Restore is skipped. Delete old map json files" > /dev/kmsg
+		rm -f $CONFIG_FILE_TAR
+		
+		## OPAL: used to resolve some zcmd crash problem 
+		## It is often caused by OID mapping are different after upgrade
+		rm /xdata/zcfg_*_map.json
+
+		## OPAL: touch firmware flag for rom convert in zcfg_be
+		touch /xdata/firmware_upgrade
+		sync
+	else
+		echo "Restore nothing"  > /dev/kmsg
+	fi
+}

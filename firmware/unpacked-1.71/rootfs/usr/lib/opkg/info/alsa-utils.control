@@ -1,0 +1,10 @@
+Package: alsa-utils
+Version: 1.1.7-1
+Depends: libc, alsa-lib, libncursesw6, libpthread
+Source: package/sound/alsa-utils
+SourceName: alsa-utils
+Section: sound
+Maintainer: Ted Hess <thess@kitschensync.net>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 140170
+Description:  ALSA (Advanced Linux Sound Architecture) utilities

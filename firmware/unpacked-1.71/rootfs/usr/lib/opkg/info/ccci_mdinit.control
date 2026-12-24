@@ -1,0 +1,10 @@
+Package: ccci_mdinit
+Version: 1
+Depends: libc, libccci, uci, libuci20130104, libubox20191228
+Source: package/mtk/system/ccci_mdinit
+SourceName: ccci_mdinit
+Section: sys
+Maintainer: Weilun Liu <weilun.liu@mediatek.com>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 9337
+Description:  This package for md init FSM.

@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<device>
+	<name>device-monitor</name>
+	<data-models>
+		<model-main>
+			<path>/usr/share/device-monitor/device-monitor.yin</path>
+			<transapi>/usr/lib/libdevice-monitor.so</transapi>
+		</model-main>
+	</data-models>
+	<repo>
+		<type>file</type>
+		<path>/var/netopeer/netopeer/device-monitor.xml</path>
+	</repo>
+</device>

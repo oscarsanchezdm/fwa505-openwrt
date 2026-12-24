@@ -1,0 +1,9 @@
+Package: mipc
+Version: 1.0
+Depends: libc, uclibcxx, libpthread
+Source: package/mtk/libs/mipc
+SourceName: mipc
+Section: libs
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 15461
+Description:  MIPC library

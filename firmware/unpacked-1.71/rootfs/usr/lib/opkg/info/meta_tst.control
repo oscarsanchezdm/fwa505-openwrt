@@ -1,0 +1,9 @@
+Package: meta_tst
+Version: 1
+Depends: libc, libstdcpp6, libccci, mipc, mtk_nvram, libubox20191228
+Source: package/mtk/system/meta
+SourceName: meta_tst
+Section: sys
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 59113
+Description:  This package for meta service.

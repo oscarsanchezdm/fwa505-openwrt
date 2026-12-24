@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:system-mgnt="http://yang.dev.zyxel.com/ns/nebula/dev/system-mgnt" name="system-mgnt">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/dev/system-mgnt"/>
+  <prefix value="system-mgnt"/>
+  <organization>
+    <text>ZyXEL Communications Corp.</text>
+  </organization>
+  <revision date="2021-05-21">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <container name="system-mgnt">
+    <container name="user-settings">
+      <list name="users">
+        <key value="name"/>
+        <leaf name="name">
+          <type name="string">
+            <pattern value="[a-zA-Z_-][a-zA-Z0-9@\._-]*"/>
+            <length value="0..30"/>
+          </type>
+        </leaf>
+        <leaf name="password">
+          <type name="string">
+            <pattern value="[0-9a-zA-Z`~!@#$%\^&amp;\*\(\)\-\+=\{\};:'&lt;&gt;,\./_\|]*"/>
+            <length value="8..64"/>
+          </type>
+          <description>
+            <text>The password must contain at least one upper case letter, one lower case letter and one number</text>
+          </description>
+        </leaf>
+        <leaf name="user-type">
+          <type name="enumeration">
+            <enum name="Administrator"/>
+            <enum name="User"/>
+          </type>
+        </leaf>
+        <leaf name="logon-lease-time">
+          <type name="uint16">
+            <range value="60..3600"/>
+          </type>
+          <default value="300"/>
+          <units name="second"/>
+        </leaf>
+      </list>
+    </container>
+  </container>
+</module>

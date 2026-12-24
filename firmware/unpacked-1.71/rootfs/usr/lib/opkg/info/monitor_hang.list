@@ -1,0 +1,2 @@
+/etc/init.d/mtk_hang_detect
+/usr/bin/mtk_monitor_hang

@@ -1,0 +1,9 @@
+Package: esmd
+Version: 1.0-1
+Depends: libc, zcfg, libzcfg_msg, libzos, libzlog, libzyutil, libzywwan, libzcfg_fe_rdm_struct, libzcfg_fe_rdm_string
+Source: package/opal/private/zyxel/esmd
+SourceName: esmd
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 42124
+Description:  ZyXEL System Message Daemon

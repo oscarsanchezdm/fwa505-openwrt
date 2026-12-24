@@ -1,0 +1,7 @@
+/lib/modules/4.19.205/sch_hfsc.ko
+/lib/modules/4.19.205/act_skbedit.ko
+/lib/modules/4.19.205/cls_matchall.ko
+/etc/modules.d/70-sched-core
+/lib/modules/4.19.205/cls_basic.ko
+/lib/modules/4.19.205/cls_route.ko
+/lib/modules/4.19.205/sch_tbf.ko

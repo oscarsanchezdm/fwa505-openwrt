@@ -1,0 +1,3 @@
+/usr/sbin/nc_connection_check.sh
+/usr/sbin/nc_conn_dbg_to_flash.sh
+/usr/bin/netopeer-server

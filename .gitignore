@@ -1,21 +1,13 @@
-# Firmware, dumps, logs and keys stay out of this repository.
-*.bin
-*.img
-*.zip
-*.tar
-*.tar.gz
-*.tar.xz
-*.squashfs
-*.pem
-*.key
-*.crt
-*.p12
-id_rsa
-id_ed25519
-/firmware/
-/dumps/
+# Local dumps, logs, and secret files stay out of the repository.
+# The official firmware zip and the sanitized unpack are tracked on purpose.
 /logs/
+/dumps/
 /gpl/
 /private/
+*.log
+id_rsa
+id_ed25519
+**/shadow
+**/*.key
 unpack_report.txt
 meta.json

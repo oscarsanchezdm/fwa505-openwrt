@@ -1,0 +1,9 @@
+Package: netopeer-callbacks
+Version: 1.0
+Depends: libc, zld-files, libnetconf, netopeer, libzcfg_fe_rdm_access, libzcfg_msg, epoch, live-tool-daemon, libopenssl1, diag_info, libzcfg_fe_rdm_string, libzcfg_fe_rdm_struct, libjson-c
+Source: package/opal/private/zyxel/nebula-cpe-pkg/netopeer-callbacks
+SourceName: netopeer-callbacks
+Section: opt
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 117605
+Description:  Nebula netopeer callbacks

@@ -1,0 +1,9 @@
+Package: zycmled
+Version: 1
+Depends: libc, conn_mgmt_2
+Source: package/opal/private/zyxel/zycmled
+SourceName: zycmled
+Section: MSTC Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 4522
+Description:  Check cm status(sim card,LTE,NR,signal strength) to set led.

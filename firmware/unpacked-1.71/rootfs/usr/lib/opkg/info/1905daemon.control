@@ -1,0 +1,9 @@
+Package: 1905daemon
+Version: 1.0
+Depends: libc, wapp, libnl-tiny, ip-bridge, zy1905, zyMAPSteer
+Source: package/mtk/system/wlan_daemon/1905daemon
+SourceName: 1905daemon
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 304287
+Description:  wifi app daemon

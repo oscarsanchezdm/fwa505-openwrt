@@ -1,0 +1,2 @@
+/lib/modules/4.19.205/hw_nat.ko
+/etc/modules.d/70-hw_nat

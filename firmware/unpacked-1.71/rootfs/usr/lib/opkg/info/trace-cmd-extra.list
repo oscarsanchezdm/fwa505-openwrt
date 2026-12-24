@@ -1,0 +1,8 @@
+/usr/lib/trace-cmd/plugins/plugin_kmem.so
+/usr/lib/trace-cmd/plugins/plugin_scsi.so
+/usr/lib/trace-cmd/plugins/plugin_jbd2.so
+/usr/lib/trace-cmd/plugins/plugin_cfg80211.so
+/usr/lib/trace-cmd/plugins/plugin_xen.so
+/usr/lib/trace-cmd/plugins/plugin_kvm.so
+/usr/lib/trace-cmd/plugins/plugin_tlb.so
+/usr/lib/trace-cmd/plugins/plugin_blk.so

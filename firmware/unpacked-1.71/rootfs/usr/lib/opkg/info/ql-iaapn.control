@@ -1,0 +1,9 @@
+Package: ql-iaapn
+Version: 1.0-1
+Depends: libc, libstdcpp6, mipc, libubox20191228, libubus20210603, uci, ql-netd
+Source: package/quectel/telephony/ql-iaapn
+SourceName: ql-iaapn
+Section: Quectel Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 3220
+Description:  Telephony Service test program

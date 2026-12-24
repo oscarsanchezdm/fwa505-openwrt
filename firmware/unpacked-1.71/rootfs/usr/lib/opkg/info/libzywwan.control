@@ -1,0 +1,9 @@
+Package: libzywwan
+Version: 1.0-1
+Depends: libc, zcfg, zcmd
+Source: package/opal/private/zyxel/libzywwan
+SourceName: libzywwan
+Section: usb
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 3714
+Description:  ZyXEL Wireless Wan Library

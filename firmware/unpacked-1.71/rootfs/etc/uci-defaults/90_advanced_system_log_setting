@@ -1,0 +1,60 @@
+#!/bin/sh
+
+## OPAL integration
+## co-work with MRD feature bit
+
+str=$(uci -q get system.@system[0].enable_sensitive_log)
+
+if [[ -z $str ]]; then
+    uci set system.@system[0].quectel_main_uart='1'
+    uci set system.@system[0].quectel_log_start='0'
+    uci set system.@system[0].quectel_log_level='7'
+    uci set system.@system[0].ap_start='0'
+    uci set system.@system[0].gps_start='0'
+    uci set system.@system[0].net_start='0'
+    uci set system.@system[0].md_start='0'
+    uci set system.@system[0].ap_save_mode='1'
+    uci set system.@system[0].ap_max_files='5'
+    uci set system.@system[0].ap_max_bootlog_folders='5'
+    uci set system.@system[0].ap_auto_logging='0'
+    uci set system.@system[0].md_gps_location_log_enable='0'
+    uci set system.@system[0].md_level='-1'
+    uci set system.@system[0].md_dumpback_mode='0'
+    uci set system.@system[0].md_log_size='20'
+    uci set system.@system[0].md_cyclic_size='200'
+    uci set system.@system[0].md_flush_pls_log='0'
+    uci set system.@system[0].log_store_path='/data/debuglog'
+    uci set system.@system[0].enable_sensitive_log='0'
+    uci set system.@system[0].md_memdump_wait_time='15'
+    uci set system.@system[0].md_log_ip='0.0.0.0'
+    uci set system.@system[0].md_log_port='10001'
+    uci set system.@system[0].log_size='10240'
+    uci set system.@system[0].log_file='/data/debuglog/aplog/quectel_ap.log'
+    uci set system.@system[0].log_type='file'
+    uci set system.@system[0].conloglevel='4'
+    uci commit system
+fi
+
+local feature=`sys atsh | grep "Main Feature" | awk -F ': ' '{print $2}'`
+
+if [ "$(( $feature & 0x2 ))" == "2" ]; then
+    echo "Open MTK ELT modem log over IP [0.0.0.0:10001]" > /dev/console
+    uci set system.@system[0].md_save_mode='4'
+    uci set system.@system[0].md_start='1'
+    uci set system.@system[0].md_level='1'
+    uci set system.@system[0].md_log_size='1000'
+elif [ "$(( $feature & 0x1 ))" == "1" ]; then
+    echo "Open MTK ELT modem log over USB" > /dev/console
+    uci set system.@system[0].md_save_mode='1'
+    uci set system.@system[0].md_start='1'
+    uci set system.@system[0].md_level='1'
+    uci set system.@system[0].md_log_size='1000'
+else
+    echo "Close MTK ELT modem log" > /dev/console
+    uci set system.@system[0].md_save_mode='0'
+    uci set system.@system[0].md_start='0'
+    uci set system.@system[0].md_level='-1'
+    uci set system.@system[0].md_log_size='20'
+fi
+
+exit 0

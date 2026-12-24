@@ -1,0 +1,11 @@
+Package: syslog-ng
+Version: 2.0.10-1
+Depends: libc, glib2, libeventlog
+Source: package/opal/public/lgpl/syslog-ng
+SourceName: syslog-ng
+Section: admin
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 58634
+Description:  syslog-ng reads and logs messages to the system console, log
+ files, other machines and/or users as specified by its
+ configuration file.

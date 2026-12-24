@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:cellular-wan="http://yang.dev.zyxel.com/ns/nebula/cpe/cellular-wan" xmlns:yang="urn:ietf:params:xml:ns:yang:ietf-yang-types" name="cellular-wan">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/cpe/cellular-wan"/>
+  <prefix value="cellular-wan"/>
+  <import module="ietf-yang-types">
+    <prefix value="yang"/>
+  </import>
+  <organization>
+    <text>Zyxel Communications Corporation</text>
+  </organization>
+  <revision date="2021-05-21">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <container name="cellular-wan">
+    <list name="wans">
+      <key value="id"/>
+      <leaf name="id">
+        <type name="uint8"/>
+      </leaf>
+      <leaf name="nat-enable">
+        <type name="boolean"/>
+        <default value="true"/>
+      </leaf>
+      <container name="apn">
+        <container name="passthrough">
+          <leaf name="psru-enable">
+            <type name="boolean"/>
+          </leaf>
+        </container>
+      </container>
+    </list>
+  </container>
+</module>

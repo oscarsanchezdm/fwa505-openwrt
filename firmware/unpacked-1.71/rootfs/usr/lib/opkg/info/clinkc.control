@@ -1,0 +1,9 @@
+Package: clinkc
+Version: 2.4-1
+Depends: libc, libexpat, libopenssl1, libuuid1, libzyutil
+Source: package/opal/public/other/clinkc
+SourceName: clinkc
+Section: libs
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 99172
+Description:  CyberLink for C is a development package for UPnP developers

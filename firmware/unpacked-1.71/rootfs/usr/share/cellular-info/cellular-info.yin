@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:cellular-info="http://yang.dev.zyxel.com/ns/nebula/dev/cellular-info" name="cellular-info">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/dev/cellular-info"/>
+  <prefix value="cellular-info"/>
+  <organization>
+    <text>Zyxel Communications Corporation</text>
+  </organization>
+  <revision date="2021-05-21">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <grouping name="cell-info">
+    <leaf name="phy-cell-id">
+      <type name="int16"/>
+    </leaf>
+    <leaf name="rfcn">
+      <type name="uint16"/>
+    </leaf>
+    <leaf name="band">
+      <type name="string"/>
+    </leaf>
+    <leaf name="rssi">
+      <type name="int32"/>
+    </leaf>
+    <leaf name="rsrp">
+      <type name="int16"/>
+    </leaf>
+    <leaf name="rsrq">
+      <type name="int16"/>
+    </leaf>
+    <leaf name="sinr">
+      <type name="int8"/>
+    </leaf>
+  </grouping>
+  <container name="cellular-info">
+    <config value="false"/>
+    <leaf name="epoch">
+      <description>
+        <text>The 64-bit Epoch time when the data is accessed</text>
+      </description>
+      <type name="uint64"/>
+    </leaf>
+    <leaf name="sim-status">
+      <type name="string"/>
+    </leaf>
+    <leaf name="imsi">
+      <type name="string"/>
+    </leaf>
+    <leaf name="iccid">
+      <type name="string"/>
+    </leaf>
+    <leaf name="pin-protection">
+      <type name="string"/>
+    </leaf>
+    <leaf name="attempts">
+      <type name="uint32"/>
+    </leaf>
+    <leaf name="imei">
+      <type name="string"/>
+    </leaf>
+    <leaf name="module-version">
+      <type name="string"/>
+    </leaf>
+    <leaf name="ip-psru-status">
+      <type name="string"/>
+    </leaf>
+    <leaf name="ip-psru-mode">
+      <type name="string"/>
+    </leaf>
+    <leaf name="status">
+      <type name="string"/>
+    </leaf>
+    <leaf name="data-roaming">
+      <type name="string"/>
+    </leaf>
+    <leaf name="operator">
+      <type name="string"/>
+    </leaf>
+    <leaf name="plmn">
+      <type name="string"/>
+    </leaf>
+    <leaf name="mcc">
+      <type name="string"/>
+    </leaf>
+    <leaf name="mnc">
+      <type name="string"/>
+    </leaf>
+    <leaf name="nr-phy-cell-id">
+      <type name="int16"/>
+    </leaf>
+    <leaf name="nr-rfcn">
+      <type name="uint16"/>
+    </leaf>
+    <leaf name="nr-band">
+      <type name="string"/>
+    </leaf>
+    <leaf name="nr-rsrp">
+      <type name="int16"/>
+    </leaf>
+    <leaf name="nr-rsrq">
+      <type name="int16"/>
+    </leaf>
+    <leaf name="nr-sinr">
+      <type name="int8"/>
+    </leaf>
+    <leaf name="gnss-status">
+      <type name="string"/>
+    </leaf>
+    <leaf name="gnss-so">
+      <description>
+        <text>GNSS information - Scan OnBoot</text>
+      </description>
+      <type name="string"/>
+    </leaf>
+    <leaf name="gnss-ss">
+      <description>
+        <text>GNSS information - Scan Status</text>
+      </description>
+      <type name="string"/>
+    </leaf>
+    <leaf name="gnss-hdop">
+      <type name="string"/>
+    </leaf>
+    <leaf name="gnss-df">
+      <description>
+        <text>GNSS information - Display Format</text>
+      </description>
+      <type name="uint8"/>
+    </leaf>
+    <leaf name="gnss-lat">
+      <description>
+        <text>GNSS information - Latitude</text>
+      </description>
+      <type name="decimal64">
+        <fraction-digits value="16"/>
+      </type>
+    </leaf>
+    <leaf name="gnss-long">
+      <description>
+        <text>GNSS information - Longitude</text>
+      </description>
+      <type name="decimal64">
+        <fraction-digits value="16"/>
+      </type>
+    </leaf>
+    <leaf name="gnss-el">
+      <description>
+        <text>GNSS information - Elevation</text>
+      </description>
+      <type name="string"/>
+    </leaf>
+    <leaf name="gnss-pm">
+      <description>
+        <text>GNSS information - Positioning Mode</text>
+      </description>
+      <type name="uint8"/>
+    </leaf>
+    <leaf name="gnss-cog">
+      <description>
+        <text>GNSS information - Course Over Ground</text>
+      </description>
+      <type name="string"/>
+    </leaf>
+    <leaf name="gnss-sog">
+      <description>
+        <text>GNSS information - Speed Over Ground</text>
+      </description>
+      <type name="string"/>
+    </leaf>
+    <leaf name="gnss-lft">
+      <description>
+        <text>GNSS information - Last Fix Time</text>
+      </description>
+      <type name="string"/>
+    </leaf>
+    <leaf name="gnss-nos">
+      <description>
+        <text>GNSS information - Number of Satellites</text>
+      </description>
+      <type name="uint32"/>
+    </leaf>
+    <uses name="cell-info"/>
+    <leaf name="access-tech">
+      <type name="string"/>
+    </leaf>
+    <leaf name="cell-id">
+      <type name="int32"/>
+    </leaf>
+    <leaf name="ul-bandwidth">
+      <type name="string"/>
+    </leaf>
+    <leaf name="dl-bandwidth">
+      <type name="string"/>
+    </leaf>
+    <leaf name="rscp">
+      <type name="int16"/>
+    </leaf>
+    <leaf name="ecno">
+      <type name="int16"/>
+    </leaf>
+    <leaf name="tac">
+      <type name="uint16"/>
+    </leaf>
+    <leaf name="lac">
+      <type name="uint16"/>
+    </leaf>
+    <leaf name="rac">
+      <type name="uint8"/>
+    </leaf>
+    <leaf name="bsic">
+      <type name="uint8"/>
+    </leaf>
+    <leaf name="cqi">
+      <type name="int8"/>
+    </leaf>
+    <leaf name="mcs">
+      <type name="int16"/>
+    </leaf>
+    <leaf name="ri">
+      <type name="int8"/>
+    </leaf>
+    <leaf name="pmi">
+      <type name="int8"/>
+    </leaf>
+    <list name="scc-info">
+      <key value="index"/>
+      <leaf name="index">
+        <type name="uint8"/>
+      </leaf>
+      <uses name="cell-info"/>
+    </list>
+  </container>
+</module>

@@ -1,0 +1,10 @@
+Package: rawdata_test
+Version: 1.0-1
+Depends: libc, mipc, uci, libuci20130104, libubox20191228, libubus20210603, libblobmsg-json, libqlcommon_tools
+Source: package/quectel/ql_tool/rawdata_test
+SourceName: rawdata_test
+License: GPL-2.0
+Section: Quectel Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 3816
+Description:  rawdata_test

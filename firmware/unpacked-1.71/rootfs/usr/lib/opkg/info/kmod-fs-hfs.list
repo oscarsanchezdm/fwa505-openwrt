@@ -1,0 +1,2 @@
+/lib/modules/4.19.205/hfs.ko
+/etc/modules.d/30-fs-hfs

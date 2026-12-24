@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:home-networking="http://yang.dev.zyxel.com/ns/nebula/cpe/home-networking" xmlns:inet="urn:ietf:params:xml:ns:yang:ietf-inet-types" name="home-networking">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/cpe/home-networking"/>
+  <prefix value="home-networking"/>
+  <import module="ietf-inet-types">
+    <prefix value="inet"/>
+  </import>
+  <organization>
+    <text>Zyxel Communications Corporation</text>
+  </organization>
+  <revision date="2021-05-21">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <container name="home-networking">
+    <list name="group">
+      <key value="name"/>
+      <leaf name="name">
+        <type name="string"/>
+        <mandatory value="true"/>
+      </leaf>
+      <leaf name="ip">
+        <type name="inet:ipv4-address"/>
+        <mandatory value="true"/>
+      </leaf>
+      <leaf name="mask">
+        <type name="inet:ipv4-address"/>
+        <mandatory value="true"/>
+      </leaf>
+      <container name="dhcp-type">
+        <choice name="dhcp-type">
+          <case name="none">
+            <leaf name="none">
+              <type name="empty"/>
+            </leaf>
+          </case>
+          <case name="server">
+            <container name="server">
+              <leaf name="pool-start-address">
+                <type name="inet:ipv4-address"/>
+                <mandatory value="true"/>
+              </leaf>
+              <leaf name="pool-ending-address">
+                <type name="inet:ipv4-address"/>
+                <mandatory value="true"/>
+              </leaf>
+              <container name="lease-time">
+                <choice name="lease-time">
+                  <case name="finite">
+                    <container name="finite">
+                      <leaf name="days">
+                        <type name="uint16">
+                          <range value="0..365"/>
+                        </type>
+                        <mandatory value="true"/>
+                      </leaf>
+                      <leaf name="hours">
+                        <type name="uint8">
+                          <range value="0..23"/>
+                        </type>
+                        <mandatory value="true"/>
+                      </leaf>
+                      <leaf name="minutes">
+                        <type name="uint8">
+                          <range value="0..59"/>
+                        </type>
+                        <mandatory value="true"/>
+                      </leaf>
+                    </container>
+                  </case>
+                  <case name="infinite">
+                    <leaf name="infinite">
+                      <type name="empty"/>
+                      <mandatory value="true"/>
+                    </leaf>
+                  </case>
+                </choice>
+              </container>
+            </container>
+          </case>
+        </choice>
+      </container>
+    </list>
+  </container>
+</module>

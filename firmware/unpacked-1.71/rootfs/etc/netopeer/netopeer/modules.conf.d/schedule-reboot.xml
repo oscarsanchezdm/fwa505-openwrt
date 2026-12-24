@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<device>
+	<name>schedule-reboot</name>
+	<data-models>
+		<model-main>
+			<path>/usr/share/schedule-reboot/schedule-reboot.yin</path>
+			<transapi>/usr/lib/libschedule-reboot.so</transapi>
+		</model-main>
+	</data-models>
+	<repo>
+		<type>file</type>
+		<path>/var/netopeer/netopeer/schedule-reboot.xml</path>
+	</repo>
+</device>

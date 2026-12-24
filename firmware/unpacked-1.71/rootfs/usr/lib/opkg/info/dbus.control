@@ -1,0 +1,10 @@
+Package: dbus
+Version: 1.12.12-1
+Depends: libc, libexpat, libdbus
+Source: package/utils/dbus
+SourceName: dbus
+License: AFL-2.1
+Section: utils
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 115315
+Description:  Simple interprocess messaging system (daemon)

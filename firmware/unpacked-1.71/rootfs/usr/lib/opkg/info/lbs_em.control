@@ -1,0 +1,9 @@
+Package: lbs_em
+Version: 1
+Depends: libc, uclibcxx
+Source: package/mtk/system/connectivity/lbs_em
+SourceName: lbs_em
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 152302
+Description:  MTK LBS Engineer Tool

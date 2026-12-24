@@ -1,0 +1,11 @@
+Package: kmod-ebtables-ipv4
+Version: 4.19.205-1
+Depends: kernel (=4.19.205-1-a65a362345b095765d1d379d2a7859b5), kmod-ebtables
+Source: package/kernel/linux
+SourceName: kmod-ebtables-ipv4
+License: GPL-2.0
+Section: kernel
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 5222
+Description:  This option adds the IPv4 support to ebtables, which allows basic
+ IPv4 header field filtering, ARP filtering as well as SNAT, DNAT targets.

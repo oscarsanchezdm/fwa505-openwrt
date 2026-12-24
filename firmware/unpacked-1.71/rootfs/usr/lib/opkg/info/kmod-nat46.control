@@ -1,0 +1,11 @@
+Package: kmod-nat46
+Version: 4.19.205+2017-05-12-683fbd2b-1
+Depends: kernel (=4.19.205-1-a65a362345b095765d1d379d2a7859b5)
+Source: package/kernel/nat46
+SourceName: kmod-nat46
+License: GPL-2.0
+Section: kernel
+Maintainer: Hans Dedecker <dedeckeh@gmail.com>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 16739
+Description:  Stateless NAT46 translation kernel module

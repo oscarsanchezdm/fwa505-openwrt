@@ -1,0 +1,10 @@
+Package: datconf-lua
+Version: 1
+Depends: libc, datconf, liblua5.1.5
+Source: package/mtk/libs/datconf
+SourceName: datconf-lua
+Section: MTK Properties
+Maintainer: Weijie Gao <weijie.gao@mediatek.com>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 6520
+Description:  Lua plugin for datconf

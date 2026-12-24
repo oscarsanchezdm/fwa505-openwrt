@@ -1,0 +1,22 @@
+#!/bin/sh
+
+if [ $# != 1 ] ; then
+	echo "Usage: $0 <INTERFACE>"
+	exit 1
+fi
+
+dev=$1
+
+echo tc rules for $dev
+echo ===========================================================
+tc qdisc show dev $dev
+echo
+
+tc qdisc show | grep $dev | awk '{print $3}' | sort | uniq | \
+while read id; do \
+	echo tc rules for $dev parent handle $id; \
+	echo ----------------------------------------; \
+	tc class show dev $dev parent $id; \
+	tc filter show dev $dev parent $id; \
+	echo; \
+done

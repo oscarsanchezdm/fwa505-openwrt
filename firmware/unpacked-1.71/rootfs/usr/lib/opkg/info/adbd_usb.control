@@ -1,0 +1,10 @@
+Package: adbd_usb
+Version: 1
+Depends: libc, uci, libuci20130104, ubox, libubox20191228
+Source: package/mtk/system/adbd_usb
+SourceName: adbd_usb
+Section: sys
+Maintainer: Jeremy Chou <jeremy.chou@mediatek.com>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 45052
+Description:  This package is for adbd (USB)

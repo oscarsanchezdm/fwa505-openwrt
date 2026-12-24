@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:lan-sta-mgnt="http://yang.dev.zyxel.com/ns/nebula/dev/lan-sta-mgnt" xmlns:inet="urn:ietf:params:xml:ns:yang:ietf-inet-types" xmlns:yang="urn:ietf:params:xml:ns:yang:ietf-yang-types" name="lan-sta-mgnt">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/dev/lan-sta-mgnt"/>
+  <prefix value="lan-sta-mgnt"/>
+  <import module="ietf-inet-types">
+    <prefix value="inet"/>
+  </import>
+  <import module="ietf-yang-types">
+    <prefix value="yang"/>
+  </import>
+  <organization>
+    <text>ZyXEL Communications Corp.</text>
+  </organization>
+  <revision date="2021-05-21">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <container name="lan-sta-mgnt">
+    <config value="false"/>
+    <leaf name="epoch">
+      <description>
+        <text>The 64-bit Epoch time when the data is accessed</text>
+      </description>
+      <type name="uint64"/>
+    </leaf>
+    <list name="stations">
+      <key value="mac"/>
+      <leaf name="mac">
+        <type name="yang:mac-address"/>
+      </leaf>
+      <leaf name="ipv4">
+        <type name="inet:ipv4-address"/>
+      </leaf>
+    </list>
+  </container>
+</module>

@@ -1,0 +1,11 @@
+Package: libedit
+Version: 20191025-3.1-1
+Depends: libc, libncurses6
+Source: package/libs/libedit
+SourceName: libedit
+License: BSD-3-Clause
+Section: libs
+Maintainer: Daniel Salzman <daniel.salzman@nic.cz>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 78228
+Description:  Generic line editing, history, and tokenization functions similar to GNU Readline.

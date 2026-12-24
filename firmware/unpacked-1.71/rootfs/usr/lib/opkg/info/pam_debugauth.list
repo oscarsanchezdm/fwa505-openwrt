@@ -1,0 +1,4 @@
+/bin/write_daas
+/lib/security/pam_debugauth.so
+/usr/bin/ell
+/bin/write_enable_debug

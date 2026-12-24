@@ -1,0 +1,9 @@
+Package: wwanbackupd
+Version: 1.0-1
+Depends: libc, zcmd
+Source: package/opal/private/zyxel/wwanbackupd
+SourceName: wwanbackupd
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 15312
+Description:  ZyXEL 3G backup and ping check daemon

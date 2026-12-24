@@ -1,0 +1,9 @@
+Package: libzld-sysinfo
+Version: 1.0-1
+Depends: libc, zld-files
+Source: package/opal/private/zyxel/nebula-cpe-pkg/libzld-sysinfo
+SourceName: libzld-sysinfo
+Section: opt
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 4484
+Description:  Nebula ZLD System Info Library

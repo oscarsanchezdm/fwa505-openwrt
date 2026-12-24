@@ -1,0 +1,154 @@
+[
+/*==================================Note==================================*/
+/*                                                                        */
+/*    Please add new country code in alphabetical order and number the    */
+/*    new power table in a sequential order in the same country code.     */
+/*                                                                        */
+/*========================================================================*/
+
+/*=================================BRAZIL=================================*/
+
+	/* For VMG1312-T20A, BRAZIL */
+	{
+		"name":"BR/1",
+		"region":"BR",
+		"file":"ECN_PowerTable/VMG1312-T20A/SingleSKU_Anatel.dat"
+	},
+	
+	/* For VMG1302-T20A, BRAZIL */
+	{
+		"name":"BR/2",
+		"region":"BR",
+		"file":"ECN_PowerTable/VMG1302-T20A/SingleSKU_CE.dat"
+	},
+
+/*=================================GERMANY=================================*/
+
+	/* For PMG5317-T20A, DE, external antenna 3 dBi */
+	{
+		"name":"DE/1",
+		"region":"DE",
+		"file":"ECN_PowerTable/PMG5317-T20A/SingleSKU_TW_3dB.dat"
+	},
+	
+	/* For PMG5317-T20A, DE, external antenna 5 dBi */
+	{
+		"name":"DE/2",
+		"region":"DE",
+		"file":"ECN_PowerTable/PMG5317-T20A/SingleSKU_TW_5dB.dat"
+	},
+	
+	/* For VMG1312-T20A, EU 20160930*/
+	{
+		"name":"DE/3",
+		"region":"DE",
+		"file":"ECN_PowerTable/VMG1312-T20A/SingleSKU_CE_0930.dat"
+	},
+	
+	/* For VMG1312-T20A, CE Final 20161212*/
+	{
+		"name":"DE/4",
+		"region":"DE",
+		"file":"ECN_PowerTable/VMG1312-T20A/SingleSKU_CE_Final_1212.dat"
+	},
+
+	/* For VMG3625-T20A, 2.4G CE ODM 20170505*/
+	{
+		"name":"DE/5",
+		"region":"DE",
+		"file":"ECN_PowerTable/VMG3625-T20A/SingleSKU_2.4G_CE_ODM.dat"
+	},
+
+	/* For VMG3625-T20A, 5G CE ODM 20170505*/
+	{
+		"name":"DE/6",
+		"region":"DE",
+		"file":"ECN_PowerTable/VMG3625-T20A/SingleSKU_5G_CE_ODM.dat"
+	},
+
+	/* For VMG3625-T20A, 2.4G CE Lab 20170607*/
+	{
+		"name":"DE/7",
+		"region":"DE",
+		"file":"ECN_PowerTable/VMG3625-T20A/SingleSKU_2.4G_CE_Lab.dat"
+	},
+
+	/* For VMG3625-T20A, 5G CE Lab 20170607*/
+	{
+		"name":"DE/8",
+		"region":"DE",
+		"file":"ECN_PowerTable/VMG3625-T20A/SingleSKU_5G_CE_Lab.dat"
+	},
+
+	/* For VMG3625-T20A, 2.4G External antenna CE ODM 20170619*/
+	{
+		"name":"DE/9",
+		"region":"DE",
+		"file":"ECN_PowerTable/VMG3625-T20A/SingleSKU_External_antenna_2.4G_CE_ODM.dat"
+	},
+
+	/* For VMG3625-T20A, 5G External antenna CE ODM 20170619*/
+	{
+		"name":"DE/10",
+		"region":"DE",
+		"file":"ECN_PowerTable/VMG3625-T20A/SingleSKU_External_antenna_5G_CE_ODM.dat"
+	},
+
+	/* For PMG5317-T20B, DE*/
+	{
+		"name":"DE/11",
+		"region":"DE",
+		"file":"ECN_PowerTable/PMG5317-T20B/SingleSKU_2.4G_CE_ODM.dat"
+	},
+
+/*=================================ISREAL=================================*/
+
+	/* For VMG3625-T20A ISRAEL, 2.4G CE Lab*/
+	{
+		"name":"IL/1",
+		"region":"IL",
+		"file":"ECN_PowerTable/VMG3625-T20A/SingleSKU_2.4G_CE_Lab.dat"
+	},
+
+	/* For VMG3625-T20A ISRAEL, 5G CE Lab*/
+	{
+		"name":"IL/2",
+		"region":"IL",
+		"file":"ECN_PowerTable/VMG3625-T20A/SingleSKU_5G_CE_Lab.dat"
+	},
+
+/*=================================ITALY=================================*/
+
+	/* For VMG8825-T50A, TIM 20180724*/
+	{
+		"name":"IT/1",
+		"region":"IT",
+		"file":"ECN_PowerTable/VMG8825-T50A/7615_SingleSKU_20180821.dat",
+		"BFfile":"ECN_PowerTable/VMG8825-T50A/7615_Single_SKU_BF_Table_20180911.dat"
+	},
+	
+/*=================================TURKEY=================================*/
+
+	/* For VMG1312-T20B, Turkey 20161216*/
+	{
+		"name":"TR/1",
+		"region":"TR",
+		"file":"ECN_PowerTable/VMG1312-T20B/SingleSKU_Turkey.dat"
+	},
+
+/*==============================UNITEDSTATES==============================*/
+
+	/* For VMG3625-T20A, Codetel, 2.4G, FCC */
+	{
+		"name":"US/1",
+		"region":"US",
+		"file":"ECN_PowerTable/VMG3625-T20A/SingleSKU_2.4G_BR_Anatel_ODM.dat"
+	},
+	
+	/* For VMG3625-T20A, Codetel, 5G, FCC */
+	{
+		"name":"US/2",
+		"region":"US",
+		"file":"ECN_PowerTable/VMG3625-T20A/SingleSKU_5G_BR_Anatel_ODM.dat"
+	}
+]

@@ -1,0 +1,11 @@
+Package: kmod-gps_drv
+Version: 4.19.205-1
+Depends: kernel (=4.19.205-1-a65a362345b095765d1d379d2a7859b5), kmod-conninfra
+Source: package/mtk/kernel/connectivity/gps_ko
+SourceName: kmod-gps_drv
+License: GPL-2.0
+Section: kernel
+Maintainer: Hua Fu <Hua.Fu@mediatek.com>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 130352
+Description:  Support for MTK MT6880 GPS.

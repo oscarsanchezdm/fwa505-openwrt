@@ -1,0 +1,9 @@
+Package: libzyutil
+Version: 1.0-1
+Depends: libc, libopenssl1, libzyenckey
+Source: package/opal/public/zyxel/libzyutil
+SourceName: libzyutil
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 30885
+Description:  ZyXEL Configuration Management Utility Library

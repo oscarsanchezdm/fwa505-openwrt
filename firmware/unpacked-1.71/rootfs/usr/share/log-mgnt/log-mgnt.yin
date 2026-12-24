@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:log-mgnt="http://yang.dev.zyxel.com/ns/nebula/dev/log-mgnt" name="log-mgnt">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/dev/log-mgnt"/>
+  <prefix value="log-mgnt"/>
+  <organization>
+    <text>ZyXEL Communications Corp.</text>
+  </organization>
+  <revision date="2021-05-21">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <container name="log-mgnt">
+    <config value="false"/>
+    <leaf name="epoch">
+      <description>
+        <text>The 64-bit Epoch time when the data is accessed</text>
+      </description>
+      <type name="uint64"/>
+    </leaf>
+    <container name="syslog">
+      <list name="log-entry">
+        <key value="id"/>
+        <leaf name="id">
+          <type name="uint32"/>
+        </leaf>
+        <leaf name="msg">
+          <type name="string"/>
+        </leaf>
+      </list>
+    </container>
+    <container name="securitylog">
+      <list name="log-entry">
+        <key value="id"/>
+        <leaf name="id">
+          <type name="uint32"/>
+        </leaf>
+        <leaf name="msg">
+          <type name="string"/>
+        </leaf>
+      </list>
+    </container>
+  </container>
+</module>

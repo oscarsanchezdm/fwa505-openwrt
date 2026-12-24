@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<device>
+	<name>lan-sta-mgnt</name>
+	<data-models>
+		<model-main>
+			<path>/usr/share/lan-sta-mgnt/lan-sta-mgnt.yin</path>
+			<transapi>/usr/lib/liblan-sta-mgnt.so</transapi>
+		</model-main>
+	</data-models>
+	<repo>
+		<type>file</type>
+		<path>/var/netopeer/netopeer/lan-sta-mgnt.xml</path>
+	</repo>
+</device>

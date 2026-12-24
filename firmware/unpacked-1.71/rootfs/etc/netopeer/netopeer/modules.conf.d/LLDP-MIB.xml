@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<device>
+	<name>LLDP-MIB</name>
+	<data-models>
+		<model-main>
+			<path>/usr/share/LLDP-MIB/LLDP-MIB.yin</path>
+			<transapi>/usr/lib/libLLDP-MIB.so</transapi>
+		</model-main>
+	</data-models>
+	<repo>
+		<type>file</type>
+		<path>/var/netopeer/netopeer/LLDP-MIB.xml</path>
+	</repo>
+</device>

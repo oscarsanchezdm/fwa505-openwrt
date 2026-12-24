@@ -1,0 +1,9 @@
+Package: kmod-mt_wifi
+Version: 4.19.205+1.0-1
+Depends: kernel (=4.19.205-1-a65a362345b095765d1d379d2a7859b5), kmod-hw_nat, kmod-warp
+Source: package/mtk/kernel/wlan_driver/driver
+SourceName: kmod-mt_wifi
+Section: kernel
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 3499153
+Description:  MTK wifi AP driver

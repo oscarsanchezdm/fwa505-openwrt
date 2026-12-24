@@ -1,0 +1,9 @@
+Package: zyxel-openssh
+Version: 8.6p1
+Depends: libc, libopenssl1, libpthread, zlib
+Source: package/opal/private/zyxel/nebula-cpe-pkg/zyxel-openssh
+SourceName: zyxel-openssh
+Section: opt
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 355642
+Description:  Nebula OpenSSH Package

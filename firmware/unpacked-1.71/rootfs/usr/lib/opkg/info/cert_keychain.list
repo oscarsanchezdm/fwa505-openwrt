@@ -1,0 +1,11 @@
+/usr/.cert/ext.pem.sign
+/etc/rc3.d/S04ckcinit
+/usr/.cert/fw.pem
+/usr/.cert/fw.pem.sign
+/etc/init.d/ckcinit.sh
+/usr/.cert/misc.pem.sign
+/usr/.cert/fota.pem
+/usr/.cert/fota.pem.sign
+/usr/sbin/ckc
+/usr/.cert/ext.pem
+/usr/.cert/misc.pem

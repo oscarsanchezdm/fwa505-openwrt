@@ -1,0 +1,11 @@
+Package: collectd
+Version: 5.11.0-1
+Depends: libc, libpthread, zlib, libltdl7, libip4tc2, jshn
+Source: package/utils/collectd
+SourceName: collectd
+Section: utils
+Maintainer: Jo-Philipp Wich <jo@mein.io>, Hannu Nyman <hannu.nyman@iki.fi>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 95523
+Description:  collectd is a small daemon which collects system information periodically
+ and provides mechanismns to store the values in a variety of ways.

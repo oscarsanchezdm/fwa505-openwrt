@@ -1,0 +1,43 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2013-2014 OpenWrt.org
+
+## Mediatek MT7531BE Note
+##   
+## NR5103EV2:
+##     eth0.2 -> phy address 0
+##     eth0.1 -> phy address 1
+## Reference board:
+##  eth0 -> phy address 5
+
+START=99
+
+hsgmii_init() {
+
+	echo "----- Reset PHY#$1 ..." > /dev/kmsg
+### LED / hsgmii are finished in Quectel's phy driver.
+
+## Reset PHY port	
+	switch phy cl22 w $1 0 0x8000
+}
+
+
+start() {
+## run 1st mrd initial command for new device and debugging purpose.
+	sys atsh > /tmp/.mrd
+
+## initial mac address before iface up. Hard-coded for platform.
+	ifconfig eth0 down
+	ifconfig eth0 hw ether `sys macaddr 1` up
+	
+## 2nd lan (etherWAN) as 4th MAC. zywifid would take 2nd and 3rd MAC for 2.4G/5G wifi interface
+	ifconfig eth0.1 down
+	ifconfig eth0.1 hw ether `sys macaddr 4` up	
+	
+	hsgmii_init 0
+	hsgmii_init 1
+
+	switch vlan set 0 1 11110010		
+
+## Suspress printk level to 4 to reduce console noisy logs
+	echo 4 > /proc/sys/kernel/printk
+}

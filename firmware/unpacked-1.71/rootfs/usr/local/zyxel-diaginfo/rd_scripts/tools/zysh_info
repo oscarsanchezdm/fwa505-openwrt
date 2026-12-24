@@ -1,0 +1,32 @@
+#!/bin/sh
+
+check_zyshd() {
+	pid=`pidof zyshd`
+	if [ -z "$pid" ]; then
+        echo zysh daemon is dead
+        return 1
+	fi
+	zysh -p 100 -e "configure terminal"
+	if [ $? -ne "0" ]; then
+        echo zysh daemon is busy
+        return 2
+	fi
+	return 0
+}
+
+while :
+do
+	read cmd
+	if [ -z "$cmd" ]; then
+		break
+	fi
+	check_zyshd
+	if [ $? -ne "0" ]; then
+		break
+	fi
+	echo $cmd
+	echo --------------------------------------------------------------------------------
+	zysh -p 100 -e "$cmd"
+	echo
+done
+

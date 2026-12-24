@@ -1,0 +1,9 @@
+Package: monitor_hang
+Version: 1.0-1
+Depends: libc, libubox20191228
+Source: package/mtk/system/monitor_hang
+SourceName: monitor_hang
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 3466
+Description:  Monitor user space hang daemon

@@ -1,0 +1,16 @@
+/usr/local/zyxel-diaginfo/rd_scripts/conf/debug_net.cmd
+/usr/local/zyxel-diaginfo/rd_scripts/tools/debug_info
+/usr/local/zyxel-diaginfo/rd_scripts/tools/zysh_info
+/usr/local/zyxel-diaginfo/rd_scripts/conf/debug_wlan.cmd
+/usr/local/zyxel-diaginfo/main_script
+/usr/local/zyxel-diaginfo/rd_scripts/tools/list_rtables
+/usr/local/zyxel-diaginfo/rm_diaginfo.sh
+/usr/bin/diagnosed
+/usr/local/zyxel-diaginfo/rd_scripts/diag_sys
+/usr/local/zyxel-diaginfo/rd_scripts/diag_net
+/usr/local/zyxel-diaginfo/rd_scripts/tools/list_tc_all
+/etc/init.d/diag_info.sh
+/usr/local/zyxel-diaginfo/rd_scripts/tools/list_iptables
+/usr/local/zyxel-diaginfo/rd_scripts/diag_wlan
+/usr/local/zyxel-diaginfo/rd_scripts/conf/debug_sys.cmd
+/usr/local/zyxel-diaginfo/rd_scripts/tools/list_tc

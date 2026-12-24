@@ -1,0 +1,8 @@
+/usr/sbin/cm_shm
+/usr/sbin/cmctl
+/lib/vendor_modules/libvdr_mtk_module.so
+/usr/sbin/cm
+/usr/sbin/cmSetIP.sh
+/usr/sbin/setApnPlmnToUci.sh
+/lib/channel_wrap/libchanl_mipc_channel.so
+/lib/libmmm.so

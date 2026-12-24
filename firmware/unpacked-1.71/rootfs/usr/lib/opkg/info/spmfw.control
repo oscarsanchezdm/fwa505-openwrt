@@ -1,0 +1,9 @@
+Package: spmfw
+Version: 1
+Depends: libc
+Source: package/mtk/firmware/spmfw
+SourceName: spmfw
+Section: firmware
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 105
+Description:  SPM is the power management module for MTK chipset

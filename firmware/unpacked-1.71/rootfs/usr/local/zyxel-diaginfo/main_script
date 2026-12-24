@@ -1,0 +1,163 @@
+#!/bin/sh -x
+
+
+#----------------------The Global Variables----------------------
+
+SCRIPT_BASE="/usr/local/zyxel-diaginfo/"
+
+RD_SCRIPT="rd_scripts"
+DATE=$(date +%F_%H-%M-%S)
+WORKING_TMP="debug"
+OUT_TMP="/tmp/$WORKING_TMP"
+PACKAGE_PATH="/tmp/diag"
+
+ZLDCONFIG_USB_STORAGE_APP=$1
+SYS_BIN_TAR_OFF=$2
+
+OUTPUT_FILENAME="diaginfo-$DATE.tar.gz"
+
+SCRIPT_CATEGORY="/var/run/diagnosedwtp.cate"
+PROGRESS_FILE="/tmp/diagnostic.progress"
+STATUS_FILE="/tmp/diagnostic.status"
+MY_PID_FILE="/var/run/diag_info_collect.pid"
+
+TMP_PATH="/tmp"
+VAR_PATH="/var"
+ETC_PATH="/etc"
+
+
+#save pid key in /var/run/diag_info_collect.pid
+echo $$ > $MY_PID_FILE
+runcategory=0
+# A fake name for developers
+FAKENAME="system.bin"
+
+EXEC_HISTORY="$OUT_TMP/exec_history"
+
+# myCate=`/bin/cat $SCRIPT_CATEGORY`
+#DIAG_SCRIPT_LIST="/etc/zyxel/ftp/script/*.zysh"
+
+rm -rf $STATUS_FILE
+#echo $runcategory > $PROGRESS_FILE
+
+collect_categories() {
+# Limit -maxdepth 1 means we don't search sub-directories
+	for file in $(find -maxdepth 1); do
+		if ! [ -d "$file" ]; then
+			if [ -x "$file" ]; then
+				mkdir $OUT_TMP/$file
+				chmod 777 $OUT_TMP/$file
+
+				if [[ $file == *".sh" ]]; then
+					#do-nothing
+					rm -rf $OUT_TMP/$file #remove XXX_dump_console.sh
+				else
+					# redirect stdout & stderr to file.
+					$file $OUT_TMP/$file &> "$OUT_TMP/$file/$file.dbg"
+					result=$?
+
+					gen_size=$(du -c $OUT_TMP/$file | grep -i total | awk '{print $1}')
+					if [ $result -eq 0 ]; then
+						echo "$file size: $gen_size - successful" >> $EXEC_HISTORY
+					else
+						echo "$file size: $gen_size - execution error" >> $EXEC_HISTORY
+					fi
+				fi
+			fi
+		fi
+	done
+	return 0
+}
+
+collect_system_bin() {
+	return 0
+}
+
+clear_working_tmp(){
+	rm -rf $PACKAGE_PATH/* > /dev/null 2>&1
+	rm -rf $OUT_TMP  > /dev/null 2>&1
+}
+
+
+#----------------------------------------------------------------
+
+clear_working_tmp
+
+# tar tmp folder ------------------------------------------------
+cd $VAR_PATH
+tar -zcvf clone_tmp.tar.gz  /tmp &> /dev/null	
+
+pwd
+if ! [ -d $OUT_TMP ]; then
+	mkdir $OUT_TMP
+	mkdir $OUT_TMP/developer
+	chmod 777 -R $OUT_TMP
+	chmod 777 -R $OUT_TMP/developer
+	mv /var/clone_tmp.tar.gz /tmp/debug/clone_tmp.tar.gz
+fi
+
+# create sub-script execution history to monitor their execution.
+
+# -----------------------------------------------------------------------------
+
+ 
+#------------the following does all scripts in scripts/ ---------
+cd $SCRIPT_BASE$RD_SCRIPT
+collect_categories
+cd ..
+
+#------------the following compress all dir in /tmp/debug-------
+echo $OUT_TMP
+cd $OUT_TMP
+
+
+if [ $SYS_BIN_TAR_OFF -eq 0 ]; then
+	
+	cd developer	
+	pwd
+	echo "generate developer.tar.gz" >> /dev/console
+	tar czvf  developer.tar.gz  $ETC_PATH &> /dev/null
+	
+	result=$?
+	if [ $result -ne 0 ]; then
+		#echo "fail" > $STATUS_FILE
+		#rm -rf $MY_PID_FILE
+		#clear_working_tmp
+		#exit 1
+		echo result_is_$?
+	fi
+	cd $OUT_TMP
+
+fi
+
+pwd
+cd $TMP_PATH
+tar czvf   $OUTPUT_FILENAME $WORKING_TMP &> /dev/null
+result=$?
+
+if [ $result -ne 0 ]; then
+	#echo "fail" > $STATUS_FILE
+	#rm -rf $MY_PID_FILE
+	#clear_working_tmp
+	#exit 3 
+	echo result_is_$?
+fi
+pwd
+rm -rf $OUT_TMP
+
+mkdir $PACKAGE_PATH
+mv $OUTPUT_FILENAME $PACKAGE_PATH &> /dev/null
+result=$?
+
+if [ $result -ne 0 ]; then
+	echo "fail" > $STATUS_FILE
+	rm -rf $MY_PID_FILE
+	clear_working_tmp
+	exit 4 
+fi
+
+
+echo "done" > $STATUS_FILE
+rm -rf $MY_PID_FILE
+#------------Notify ZySH that it's finished---------------------
+exit 0

@@ -1,0 +1,9 @@
+Package: mnld
+Version: 1.0.0-1
+Depends: libc, librt, libpthread, zlib, libcurl4, libopenssl1, libmnl_gnss
+Source: package/mtk/system/connectivity/gps
+SourceName: mnld
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 400660
+Description:  mnld is the Deamon for MediaTek Navigation Library.

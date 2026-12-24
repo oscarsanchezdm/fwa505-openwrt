@@ -1,0 +1,9 @@
+Package: libzcmd_tool
+Version: 1.0-1
+Depends: libc, libjson-c
+Source: package/opal/public/zyxel/libzcmd_tool
+SourceName: libzcmd_tool
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 3706
+Description:  ZyXEL Configuration Management Daemon Tool

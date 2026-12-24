@@ -1,0 +1,9 @@
+Package: ramonitor
+Version: 1.0-1
+Depends: libc, libpthread, zcfg, libzyutil, libzcfg_msg, libzcmd_tool, libjson-c
+Source: package/opal/private/zyxel/ramonitor
+SourceName: ramonitor
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 5124
+Description:  ZyXEL Router Advertisement Monitor

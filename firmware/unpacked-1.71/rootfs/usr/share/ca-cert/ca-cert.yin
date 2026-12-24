@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:ca-cert="http://yang.dev.zyxel.com/ns/nebula/dev/ca-cert" name="ca-cert">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/dev/ca-cert"/>
+  <prefix value="ca-cert"/>
+  <organization>
+    <text>Zyxel Communications Corporation</text>
+  </organization>
+  <revision date="2022-04-07">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <container name="ca-cert">
+    <leaf name="cert-pem">
+      <mandatory value="true"/>
+      <type name="binary"/>
+      <description>
+        <text>CA certificates in single PEM file</text>
+      </description>
+    </leaf>
+  </container>
+  <container name="ca-cert-csum">
+    <config value="false"/>
+    <leaf name="sha256-csum">
+      <type name="string"/>
+      <description>
+        <text>The SHA-256 checksum of PEM file provisioned from `cert-pem`, for example: 8cb63386be43ca4fb9836dfcaf73abd69528072fdda33390207723799c8a0f6d</text>
+      </description>
+    </leaf>
+  </container>
+</module>

@@ -1,0 +1,2 @@
+#!/bin/sh
+ip rule show | awk -F "lookup " '{print $2}' | grep -v "prohibit" | sort | uniq | while read id; do echo routing table $id; echo =============================; ip route show table $id; echo; done

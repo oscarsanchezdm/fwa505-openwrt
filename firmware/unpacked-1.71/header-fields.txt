@@ -1,0 +1,11 @@
+magic=0RDH
+header_len=380
+len=63840931
+version=5.0.0.0
+Model=3 6035 122 0
+fw_encrypt=1
+chipId=mt6890
+boardId=NR5103
+modelId=05 01 00 05
+swVersionInt=V1.71(ACKO.0)C0
+swVersionExt=V1.71(ACKO.0)C0

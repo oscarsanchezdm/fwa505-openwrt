@@ -1,0 +1,9 @@
+Package: lppe_service
+Version: 1
+Depends: libc, uclibcxx, mipc, sensor
+Source: package/mtk/system/connectivity/lppe_service
+SourceName: lppe_service
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 43200
+Description:  LPPe service daemon

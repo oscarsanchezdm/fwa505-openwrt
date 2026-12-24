@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<device>
+	<name>reverse-ssh</name>
+	<data-models>
+		<model-main>
+			<path>/usr/share/reverse-ssh/reverse-ssh.yin</path>
+			<transapi>/usr/lib/libreverse-ssh.so</transapi>
+		</model-main>
+	</data-models>
+	<repo>
+		<type>file</type>
+		<path>/var/netopeer/netopeer/reverse-ssh.xml</path>
+	</repo>
+</device>

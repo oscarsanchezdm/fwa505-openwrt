@@ -1,0 +1,13 @@
+Package: procps-ng-slabtop
+Version: 3.3.15-2
+Depends: libc, procps-ng
+Alternatives: 200:/usr/bin/slabtop:/usr/bin/procps-ng-slabtop
+Source: package/utils/procps-ng
+SourceName: procps-ng-slabtop
+License: GPL-2.0
+LicenseFiles: COPYING COPYING.LIB
+Section: utils
+Maintainer: Gergely Kiss <mail.gery@gmail.com>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 6702
+Description:  Installs the applet slabtop.

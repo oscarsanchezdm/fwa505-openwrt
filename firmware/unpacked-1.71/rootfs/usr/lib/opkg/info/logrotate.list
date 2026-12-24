@@ -1,0 +1,4 @@
+/etc/crontab.x/logrotate
+/usr/sbin/logrotate
+/etc/logrotate.d/voip_logrotate.conf
+/etc/logrotate.d/sys_logrotate.conf

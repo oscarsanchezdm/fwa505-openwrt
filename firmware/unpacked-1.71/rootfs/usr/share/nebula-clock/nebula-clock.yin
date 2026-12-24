@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:nebula-clock="http://yang.dev.zyxel.com/ns/nebula/dev/nebula-clock" xmlns:inet="urn:ietf:params:xml:ns:yang:ietf-inet-types" name="nebula-clock">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/dev/nebula-clock"/>
+  <prefix value="nebula-clock"/>
+  <import module="ietf-inet-types">
+    <prefix value="inet"/>
+  </import>
+  <organization>
+    <text>ZyXEL Communications Corporation</text>
+  </organization>
+  <revision date="2015-12-15">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <container name="nebula-ntp-param">
+    <leaf name="enabled">
+      <type name="boolean"/>
+      <default value="true"/>
+    </leaf>
+    <list name="server">
+      <key value="address"/>
+      <leaf name="address">
+        <type name="inet:host"/>
+      </leaf>
+    </list>
+  </container>
+  <container name="nebula-ntp-state">
+    <config value="false"/>
+    <leaf name="clock-state">
+      <type name="enumeration">
+        <enum name="synchronized">
+          <description>
+            <text>Indicates that the local clock has been
+  				synchronized with an NTP server.</text>
+          </description>
+        </enum>
+        <enum name="unsynchronized">
+          <description>
+            <text>Indicates that the local clock has not been
+  				synchronized with any NTP server.</text>
+          </description>
+        </enum>
+      </type>
+    </leaf>
+    <leaf name="reference-time">
+      <type name="string">
+        <pattern value="\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z"/>
+      </type>
+      <description>
+        <text>Time when the system clock was last set or corrected</text>
+      </description>
+    </leaf>
+  </container>
+  <rpc name="ntp-synchronize-now">
+    <description>
+      <text>Synchronize system clock immediately.</text>
+    </description>
+  </rpc>
+</module>

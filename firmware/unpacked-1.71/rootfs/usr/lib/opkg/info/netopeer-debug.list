@@ -1,0 +1,6 @@
+/usr/bin/netopeer-ref
+/bin/zysh-atcmd
+/bin/netopeer-debug
+/usr/bin/netopeer-transfer
+/usr/bin/netopeer-arping.sh
+/usr/bin/netopeer-ping.sh

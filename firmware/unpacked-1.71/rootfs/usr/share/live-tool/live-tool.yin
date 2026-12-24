@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:live-tool="http://yang.dev.zyxel.com/ns/nebula/dev/live-tool" xmlns:inet="urn:ietf:params:xml:ns:yang:ietf-inet-types" name="live-tool">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/dev/live-tool"/>
+  <prefix value="live-tool"/>
+  <import module="ietf-inet-types">
+    <prefix value="inet"/>
+  </import>
+  <organization>
+    <text>ZyXEL Communications Corporation</text>
+  </organization>
+  <description>
+    <text>This module contains a collection of YANG definitions for the Live Tool</text>
+  </description>
+  <revision date="2021-05-21">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <rpc name="device-is-reset">
+    <output>
+      <leaf name="is-reset">
+        <type name="boolean"/>
+        <description>
+          <text>true if device is running default config</text>
+        </description>
+      </leaf>
+    </output>
+  </rpc>
+  <rpc name="ping">
+    <input>
+      <leaf name="target">
+        <type name="inet:host"/>
+      </leaf>
+      <leaf name="count">
+        <type name="uint16">
+          <range value="1..30"/>
+        </type>
+        <default value="3"/>
+      </leaf>
+      <leaf name="interval">
+        <type name="uint16">
+          <range value="1..10"/>
+        </type>
+        <default value="1"/>
+        <units name="second"/>
+        <description>
+          <text>Wait interval seconds between sending each packet</text>
+        </description>
+      </leaf>
+      <leaf name="time-out">
+        <type name="uint16">
+          <range value="1..10"/>
+        </type>
+        <units name="second"/>
+      </leaf>
+    </input>
+  </rpc>
+  <container name="ping-result">
+    <config value="false"/>
+    <list name="outputs">
+      <leaf name="line">
+        <type name="string"/>
+        <description>
+          <text>contains each line of the output of ping command, with the trailing whitespace/newline removed</text>
+        </description>
+      </leaf>
+    </list>
+    <leaf name="done">
+      <type name="boolean"/>
+    </leaf>
+  </container>
+  <rpc name="traceroute">
+    <input>
+      <leaf name="target">
+        <type name="inet:host"/>
+      </leaf>
+      <leaf name="wait">
+        <type name="uint16">
+          <range value="1..10"/>
+        </type>
+        <default value="5"/>
+        <units name="second"/>
+      </leaf>
+      <leaf name="ttl">
+        <type name="uint8">
+          <range value="1..255"/>
+        </type>
+        <default value="30"/>
+      </leaf>
+    </input>
+  </rpc>
+  <container name="traceroute-result">
+    <config value="false"/>
+    <list name="outputs">
+      <leaf name="line">
+        <type name="string"/>
+        <description>
+          <text>contains each line of the output of traceroute command, with the trailing whitespace/newline removed</text>
+        </description>
+      </leaf>
+    </list>
+    <leaf name="done">
+      <type name="boolean"/>
+    </leaf>
+  </container>
+  <rpc name="nslookup">
+    <input>
+      <leaf name="target">
+        <type name="inet:host"/>
+      </leaf>
+    </input>
+  </rpc>
+  <container name="nslookup-result">
+    <config value="false"/>
+    <leaf name="epoch">
+      <description>
+        <text>The 64-bit Epoch time when the data is accessed</text>
+      </description>
+      <type name="uint64"/>
+    </leaf>
+    <list name="outputs">
+      <leaf name="line">
+        <type name="string"/>
+        <description>
+          <text>contains each line of the output of nslookup command, with the trailing whitespace/newline removed</text>
+        </description>
+      </leaf>
+    </list>
+    <leaf name="done">
+      <type name="boolean"/>
+    </leaf>
+  </container>
+  <rpc name="reboot">
+    <description>
+      <text>reboot the device</text>
+    </description>
+  </rpc>
+  <rpc name="reset-config">
+    <description>
+      <text>reset configuration to default</text>
+    </description>
+  </rpc>
+  <rpc name="reset-config-retain-mgmt-interface">
+    <description>
+      <text>reset configuration to default, but retain mgmt interface settings</text>
+    </description>
+  </rpc>
+  <rpc name="restore-config">
+    <input>
+      <leaf name="config-content">
+        <type name="binary"/>
+      </leaf>
+    </input>
+  </rpc>
+  <container name="backup-config">
+    <config value="false"/>
+    <leaf name="epoch">
+      <description>
+        <text>The 64-bit Epoch time when the data is accessed</text>
+      </description>
+      <type name="uint64"/>
+    </leaf>
+    <leaf name="config-content">
+      <type name="binary"/>
+      <description>
+        <text>Do base64 encode after gzip config</text>
+      </description>
+    </leaf>
+  </container>
+</module>

@@ -1,0 +1,10 @@
+Package: kvcedit
+Version: 1
+Depends: libc, libkvcutil
+Source: package/mtk/libs/datconf
+SourceName: kvcedit
+Section: util
+Maintainer: Weijie Gao <weijie.gao@mediatek.com>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 4230
+Description:  Utility for editing key-value based config files

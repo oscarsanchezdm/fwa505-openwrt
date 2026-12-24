@@ -1,0 +1,22 @@
+#!/bin/sh
+# Copyright (C) 2006 OpenWrt.org
+# Copyright (C) 2010 Vertical Communications
+
+do_mount_root() {
+	## OPAL note: use RAM to mount overlay FS, make our system run similar as RAMFS
+	## Need co-work with /etc/init.d/done
+	
+	#mount_root
+	mount_root ram
+	echo "OPAL Modified: Always force mount overlay with RAM" > /dev/kmsg
+
+	boot_run_hook preinit_mount_root
+	[ -f /sysupgrade.tgz ] && {
+		##echo "- config restore -"
+		##cd /
+		##tar xzf /sysupgrade.tgz
+		echo "Modified: always skip OpenWRT's config restore" > /dev/kmsg
+	}
+}
+
+[ "$INITRAMFS" = "1" ] || boot_hook_add preinit_main do_mount_root

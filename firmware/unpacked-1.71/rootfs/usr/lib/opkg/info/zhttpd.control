@@ -1,0 +1,9 @@
+Package: zhttpd
+Version: 1.0-1
+Depends: libc, libpthread, clinkc, libexpat, openssl-util, libuuid1, libcurl4, libzcfg_fe_dal, libzywwan
+Source: package/opal/private/zyxel/zhttpd
+SourceName: zhttpd
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 103137
+Description:  Zyxel HTTP Server

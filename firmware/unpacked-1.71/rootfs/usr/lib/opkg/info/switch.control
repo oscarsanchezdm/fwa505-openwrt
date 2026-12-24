@@ -1,0 +1,9 @@
+Package: switch
+Version: 1
+Depends: libc, libnl-tiny
+Source: package/mtk/utils/gateway/switch
+SourceName: switch
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 31377
+Description:  Switch cmd

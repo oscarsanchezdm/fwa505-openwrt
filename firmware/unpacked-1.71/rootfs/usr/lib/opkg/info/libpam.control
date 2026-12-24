@@ -1,0 +1,12 @@
+Package: libpam
+Version: 1.3.1-1
+Depends: libc
+Source: package/libs/libpam
+SourceName: libpam
+License: BSD-3c GPL
+LicenseFiles: COPYING Copyright
+Section: libs
+Maintainer: Nikos Mavrogiannopoulos <n.mavrogiannopoulos@gmail.com>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 198094
+Description:  The Linux-PAM Pluggable Authentication Modules.

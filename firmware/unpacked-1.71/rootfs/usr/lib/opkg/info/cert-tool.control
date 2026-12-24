@@ -1,0 +1,9 @@
+Package: cert-tool
+Version: 1.0
+Depends: libc, zld-files, libopenssl1, libxml2, libnetconf
+Source: package/opal/private/zyxel/nebula-cpe-pkg/cert-tool
+SourceName: cert-tool
+Section: opt
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 32150
+Description:  Nebula cert tool

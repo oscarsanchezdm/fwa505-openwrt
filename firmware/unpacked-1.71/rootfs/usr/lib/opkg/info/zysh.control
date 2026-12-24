@@ -1,0 +1,9 @@
+Package: zysh
+Version: 2.0-7
+Depends: libc, zcmd, libedit, libncurses6, libzcfg_fe_dal
+Source: package/opal/private/zyxel/zysh
+SourceName: zysh
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 97608
+Description:  ZyXEL Shell and Command Line Interface

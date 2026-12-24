@@ -1,0 +1,9 @@
+Package: smscmd
+Version: 1.0.0-1
+Depends: libc, zcfg, libzyutil, libjson-c
+Source: package/opal/private/zyxel/smscmd
+SourceName: smscmd
+Section: MSTC Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 16224
+Description:  SMS control tool for device.

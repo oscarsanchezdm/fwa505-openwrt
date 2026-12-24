@@ -1,0 +1,9 @@
+Package: log_controld
+Version: 1
+Depends: libc, uclibcxx, ubusd, ubus, libubus20210603, uci, libuci20130104, libblobmsg-json, ubox, libubox20191228
+Source: package/mtk/system/log_controld
+SourceName: log_controld
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 11588
+Description:  This is log control daemon to control logs start or stop

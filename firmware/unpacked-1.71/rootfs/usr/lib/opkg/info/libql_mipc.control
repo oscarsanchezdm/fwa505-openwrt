@@ -1,0 +1,9 @@
+Package: libql_mipc
+Version: 1.0-1
+Depends: libc, mipc, libubus20210603, libubox20191228, libql_qlog
+Source: package/quectel/libql_mipc
+SourceName: libql_mipc
+Section: Quectel Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 3457
+Description:  libql_mipc program

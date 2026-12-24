@@ -1,0 +1,9 @@
+Package: zycli
+Version: 2.0-2
+Depends: libc, zcmd, libzyutil
+Source: package/opal/private/zyxel/zycli
+SourceName: zycli
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 41330
+Description:  ZyXEL CLI

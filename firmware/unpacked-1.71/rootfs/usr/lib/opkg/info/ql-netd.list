@@ -1,0 +1,4 @@
+/etc/init.d/ql_netd.init
+/usr/bin/ql_netd
+/lib/netifd/proto/ql_mipc.sh
+/usr/lib/libqlnet.so

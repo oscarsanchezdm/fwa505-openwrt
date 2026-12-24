@@ -1,0 +1,4 @@
+/bin/zyMAPSteer
+/usr/lib/steer_lib/zySL_mtk_wrap.so
+/bin/zyslctl
+/usr/lib/libzySL.so

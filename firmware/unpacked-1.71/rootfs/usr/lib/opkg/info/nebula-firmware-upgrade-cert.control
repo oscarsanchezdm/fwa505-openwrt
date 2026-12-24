@@ -1,0 +1,9 @@
+Package: nebula-firmware-upgrade-cert
+Version: 1.0
+Depends: libc
+Source: package/opal/private/zyxel/nebula-cpe-pkg/nebula-firmware-upgrade-cert
+SourceName: nebula-firmware-upgrade-cert
+Section: opt
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 260589
+Description:  Nebula update fw cert

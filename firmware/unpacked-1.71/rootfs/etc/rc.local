@@ -1,0 +1,10 @@
+# Put your custom commands here that should be executed once
+# the system init finished. By default this file does nothing.
+
+# update rawdata
+if [ -f /etc/init.d/update_rawdata.sh ];then
+    /etc/init.d/update_rawdata.sh
+fi
+
+
+exit 0

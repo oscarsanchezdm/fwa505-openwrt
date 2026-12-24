@@ -1,0 +1,9 @@
+Package: netopeer
+Version: 0.8.0
+Depends: libc, zld-files, libnetconf, libpthread, netopeer-watchdog, libjson-c, zcfg
+Source: package/opal/private/zyxel/nebula-cpe-pkg/netopeer
+SourceName: netopeer
+Section: opt
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 34953
+Description:  Nebula netopeer server

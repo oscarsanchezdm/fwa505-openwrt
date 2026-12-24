@@ -1,0 +1,14 @@
+#!/bin/sh
+
+while :
+do
+	read cmd
+	if [ -z "$cmd" ]; then
+		break
+	fi
+	echo $cmd
+	echo =====================================================================
+	$cmd
+	echo
+done
+

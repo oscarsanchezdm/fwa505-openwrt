@@ -1,16 +1,22 @@
-# Firmware oficial 1.71
+# Official firmware 1.71
 
-Paquet: `Nebula FWA505_1.71(ACKO.0)C0`. SHA-256 del zip: `23a604dccd4a34548adf2cc72668b82522a6a0b8b21a7dfb71e78ceec0e8620a`.
+Package: `Nebula FWA505_1.71(ACKO.0)C0`. [S1]
 
-El fitxer interior és un embolcall `0RDH` xifrat. Un cop obert, el contingut és un tar amb les peces de sota. **Aquest repositori no publica el firmware, ni la frase de pas de l’embolcall, ni cap clau.**
+- Zip SHA-256: `23a604dccd4a34548adf2cc72668b82522a6a0b8b21a7dfb71e78ceec0e8620a`
+- Inner image `171ACKO0C0.bin` SHA-256: `89ba864aa1793179a36614ac0e8d0a2aea44145145d88a26856d02ba5ba251da`
+- The zip also contains `Firmware_V1.71(P0)C0.pdf` and `FWA505_V1.71(ACKO.0)C0-foss.pdf`. [S1]
 
-La capçalera identifica el xip `mt6890` i encara porta el `boardId` `NR5103`. La versió és `V1.71(ACKO.0)C0`.
+The zip is in `firmware/official/`. Zyxel announced this version for the first-generation FWA505 on 6 October 2026. [S1] The FWA505v2 uses a different version string, `V1.71(ACRH.0)C0`, and is a different product. That package is not in this repository.
 
-## Peces i partició de destinació
+The inner image is an encrypted `0RDH` container. After it is opened, the payload is a tar of the members below. The package passphrase is not stored in this repository. [S2] [S3]
 
-Totes aquestes peces caben a la partició corresponent del mapa de treball.
+The header identifies chip `mt6890` and still carries board id `NR5103`. The version string is `V1.71(ACKO.0)C0`. [S2]
 
-| peça | bytes | partició | capacitat |
+## Members and destination partitions
+
+Each member is smaller than the matching partition in the working map. [S3] [S5]
+
+| Member | Bytes | Partition | Capacity |
 | --- | ---: | --- | ---: |
 | `preloader_evb6890v1_64_cpe_nand.bin` | 244872 | `preloader` | 4 MiB |
 | `MCF_OTA_1.img` | 120 | `mcf1_a` / `mcf1_b` | 8 MiB |
@@ -30,30 +36,36 @@ Totes aquestes peces caben a la partició corresponent del mapa de treball.
 | `ubi-rootfs.squashfs` | 34603008 | `rootfs_a` / `rootfs_b` | 64 MiB |
 | `loader_ext-verified.img` | 44656 | `loader_ext_a` / `loader_ext_b` | 1 MiB |
 
-L’script d’actualització escriu el preloader amb un desplaçament de 256 KiB. La imatge del preloader continua cabent a la partició de 4 MiB.
+The vendor upgrade script writes the preloader at offset 256 KiB. [S3] The preloader image still fits in the 4 MiB partition.
 
-## Boot i rootfs
+`ubi-rootfs.squashfs` is listed here for size only. It is not stored in the unpacked tree, because the root filesystem inside it contains credential material. See [privacy.md](privacy.md).
 
-`boot-verified.img` és una imatge Android. El kernel comprimit ocupa 8083255 bytes. El DTB és al final de la imatge. El kernel descomprimit del firmware és Linux 4.19.205.
+## Boot and rootfs
 
-`ubi-rootfs.squashfs` és una imatge UBI de 132 blocs de 256 KiB. El volum 0 es diu `rootfs` i conté un squashfs xz de 32749582 bytes. La capacitat d’aquest volum és 33013760 bytes. Si es conserva aquest format, queden uns 258 KiB lliures. La partició de 64 MiB és més gran que la imatge UBI de 33 MiB. En marxa, el kernel veu els 64 MiB sencers.
+`boot-verified.img` starts with the Android boot magic `ANDROID!`. The compressed kernel is 8083255 bytes. The DTB is inside that boot image. [S3] The kernel image identifies itself as Linux 4.19.205. [S4]
 
-El rootfs extret ocupa uns 133 MiB sense comprimir. L’overlay de fàbrica es munta a la RAM.
+The UBI image is 132 blocks of 256 KiB, 34603008 bytes. Volume 0 is named `rootfs` and holds an xz squashfs of 32749582 bytes. The volume capacity is 33013760 bytes. [S3] The 64 MiB partition is larger than that 33 MiB UBI image. On the unit, the kernel sees the whole 64 MiB partition. [S7]
 
-## Actualització A/B
+The extracted rootfs is about 133 MiB before the sanitizing removals. The vendor overlay is mounted in RAM. [S3]
 
-L’script `/lib/upgrade/bootctrl.sh` del firmware 1.71 escriu el slot inactiu, copia al slot nou les peces que el paquet no porta, i després canvia la informació de slot. El slot que està en marxa es queda com estava.
+## A/B upgrade script
 
-Això descriu el comportament del firmware oficial. **No s’ha executat cap actualització pròpia.**
+`/lib/upgrade/bootctrl.sh` in firmware 1.71 writes the inactive slot, copies across members that the package does not replace, and then updates the slot information. [S3] This describes the vendor script. **No custom upgrade has been run.**
 
-## Signatura
+## Signature strings
 
-Els noms `*-verified` i el fitxer `root_ro.sig` encaixen amb el que diu el LK: el binari conté la càrrega verificada del boot i la verificació de signatura del rootfs. Els logs publicables d’aquesta unitat no mostren el resultat d’aquesta comprovació, perquè comencen a l’arrencada del kernel.
+The member names end in `-verified`, and the package contains `root_ro.sig`. [S3] The LK binary contains strings for verified boot loading and rootfs signature verification. [S3] The unit logs used here start at kernel boot, so they do not show the result of that check. [S7]
 
-Una clau pública del rootfs de fàbrica coincideix amb la clau pública del target OpenWrt del GPL del NR5103. Aquesta clau serveix per comprovar. No serveix per signar una imatge nova.
+The public key `/etc/pubKey.pem` in the unpacked rootfs matches `openwrt/target/linux/mt6890/image/pubKey.pem` in the NR5103 GPL tree. Both files have MD5 `ed0129f3d23d98536a8d6c49763014de`. [S3] [S6] A public key can check a signature. It cannot create one.
 
-## GPL del NR5103
+## NR5103 GPL archive
 
-El zip `V4.19(ABYC.6)C0` té SHA-256 `da8779e74e052226aadf5feefb3199c1ccf23327e361d3ec2d0d298b4c47bc6a`. És un SDK de plataforma, amb kernel 4.19.190 i target `evb6890v1_64_cpe`. El DTB NAND d’aquest arbre no és el DTB del FWA505. La taula de particions d’aquell GPL no coincideix amb el mapa d’aquesta unitat.
+The archive SHA-256 is `da8779e74e052226aadf5feefb3199c1ccf23327e361d3ec2d0d298b4c47bc6a`. [S6] It is a platform source drop for the NR5103, not an FWA505 build.
 
-El GPL no es copia en aquest repositori. Tampoc s’hi copien les claus de signatura que hi pugui haver.
+Two kernel versions appear in that archive: [S6]
+
+- `openwrt/target/linux/mt6890/Makefile` sets `LINUX_VERSION:=4.19.98`.
+- `mtk/ext_kernel-4.19/Makefile` sets `VERSION = 4`, `PATCHLEVEL = 19`, `SUBLEVEL = 190`.
+- `openwrt/include/kernel-version.mk` sets the 4.19 version suffix to `.190`.
+
+The archive is about 4.8 GiB. GitHub rejects a regular Git file above 100 MiB, and Git LFS on GitHub Free and Pro accepts at most 2 GB per file. [S14] The archive is therefore not attached. It also contains private signing-key files, which this repository does not publish.

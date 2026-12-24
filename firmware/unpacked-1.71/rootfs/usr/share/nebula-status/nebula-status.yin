@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:nebula-status="http://yang.dev.zyxel.com/ns/nebula/dev/nebula-status" name="nebula-status">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/dev/nebula-status"/>
+  <prefix value="nebula-status"/>
+  <organization>
+    <text>ZyXEL Communications Corporation</text>
+  </organization>
+  <revision date="2015-09-15">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <container name="nebula-status">
+    <leaf name="operating-status">
+      <description>
+        <text>Device's operating status on the control center. Will be copied to device for displaying on device GUI</text>
+      </description>
+      <type name="string">
+        <length value="0..64"/>
+      </type>
+    </leaf>
+  </container>
+</module>

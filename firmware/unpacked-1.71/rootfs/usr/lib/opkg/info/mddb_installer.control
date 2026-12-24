@@ -1,0 +1,9 @@
+Package: mddb_installer
+Version: 1
+Depends: libc
+Source: package/mtk/system/mddb_installer
+SourceName: mddb_installer
+Section: sys
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 54297
+Description:  install MDDB related binaries to rootfs

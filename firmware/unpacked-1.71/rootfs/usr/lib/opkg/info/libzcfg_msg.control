@@ -1,0 +1,9 @@
+Package: libzcfg_msg
+Version: 2.0-1
+Depends: libc, libzlog, libzos
+Source: package/opal/public/zyxel/libzcfg_msg
+SourceName: libzcfg_msg
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 6254
+Description:  IPC of processes

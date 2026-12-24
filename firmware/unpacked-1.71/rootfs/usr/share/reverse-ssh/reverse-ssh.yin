@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:reverse-ssh="http://yang.dev.zyxel.com/ns/nebula/dev/reverse-ssh" xmlns:inet="urn:ietf:params:xml:ns:yang:ietf-inet-types" name="reverse-ssh">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/dev/reverse-ssh"/>
+  <prefix value="reverse-ssh"/>
+  <import module="ietf-inet-types">
+    <prefix value="inet"/>
+  </import>
+  <organization>
+    <text>Zyxel Networks Corporation</text>
+  </organization>
+  <revision date="2022-03-24">
+    <description>
+      <text>Support remote GUI via ssh tunnel.</text>
+    </description>
+  </revision>
+  <revision date="2019-04-13">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <rpc name="reverse-ssh">
+    <input>
+      <leaf name="ssh-server">
+        <type name="inet:host"/>
+        <mandatory value="true"/>
+      </leaf>
+      <leaf name="ssh-server-port">
+        <type name="uint16"/>
+        <default value="22"/>
+      </leaf>
+      <leaf name="device-port">
+        <type name="uint16"/>
+        <default value="22"/>
+      </leaf>
+      <leaf name="remote-port">
+        <type name="uint16"/>
+      </leaf>
+      <leaf name="ttl">
+        <description>
+          <text>The lifetime of this rpc request. When expires, device MUST terminate the connection.</text>
+        </description>
+        <type name="uint16"/>
+        <default value="30"/>
+        <units name="minute"/>
+      </leaf>
+      <leaf name="account">
+        <type name="string"/>
+      </leaf>
+      <leaf name="key-file">
+        <type name="binary"/>
+      </leaf>
+    </input>
+  </rpc>
+  <container name="reverse-ssh-info"/>
+</module>

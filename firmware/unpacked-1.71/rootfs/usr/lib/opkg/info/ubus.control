@@ -1,0 +1,11 @@
+Package: ubus
+Version: 2021-08-09-a72457b6-1
+Depends: libc, libubus20210603, libblobmsg-json, ubusd
+Source: package/system/ubus
+SourceName: ubus
+License: LGPL-2.1
+Section: base
+Maintainer: Felix Fietkau <nbd@nbd.name>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 6767
+Description:  OpenWrt RPC client utility
