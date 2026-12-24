@@ -1,0 +1,13 @@
+Facts measured from the firmware 1.71 rootfs image before that image was omitted from this repository.
+
+ubi_bytes=34603008
+ubi_peb_size=262144
+ubi_peb_count=132
+rootfs_volume_name=rootfs
+rootfs_volume_id=0
+rootfs_volume_capacity=33013760
+squashfs_bytes=32749582
+squashfs_compressor=xz
+squashfs_block_size=262144
+
+The squashfs and the UBI image are not stored here. See docs/privacy.md.

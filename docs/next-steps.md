@@ -14,6 +14,7 @@
 
 - Keep the boot-log partition map as the working map until that confirmation. [S5]
 - Do not prepare an image for flashing until the LK signature check on this unit is known. [S3]
+- The build plan for that later image is in [image-build.md](image-build.md).
 - A later rootfs has two size limits from the current firmware: the partition is 64 MiB, and the vendor UBI volume capacity is 33013760 bytes. [S3] [S5]
 - A first test, if one is ever made, should keep kernel 4.19.205, the FWA505 DTB, the modem firmware, and `mt_wifi`. [S3] [S4] [S7]
 - Do not use an NR5103, FWA505v2, or other MT6890 image on this unit. [S1] [S6]

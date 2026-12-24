@@ -23,6 +23,7 @@ Working notes on whether a first-generation Zyxel Nebula FWA505 can boot an Open
 - [Observed hardware](docs/hardware.md)
 - [Partitions](docs/partitions.md)
 - [Official firmware 1.71](docs/firmware.md)
+- [Building an image after the sizes are confirmed](docs/image-build.md)
 - [Next steps](docs/next-steps.md)
 - [What is not published](docs/privacy.md)
 - [Sources](docs/sources.md)
