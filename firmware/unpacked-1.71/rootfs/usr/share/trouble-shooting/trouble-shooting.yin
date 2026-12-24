@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:trouble-shooting="http://yang.dev.zyxel.com/ns/nebula/dev/trouble-shooting" name="trouble-shooting">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/dev/trouble-shooting"/>
+  <prefix value="trouble-shooting"/>
+  <organization>
+    <text>Zyxel Communications Corporation</text>
+  </organization>
+  <description>
+    <text>This module contains a collection of YANG definitions for Trouble Shooting</text>
+  </description>
+  <revision date="2019-10-24">
+    <description>
+      <text>Support upload diagnosis debug-scripts.</text>
+    </description>
+  </revision>
+  <revision date="2017-01-16">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <container name="trouble-shooting"/>
+  <rpc name="convey-debug-info">
+    <input>
+      <container name="post-s3">
+        <description>
+          <text>Device must POST $fields to $url within $ttl seconds</text>
+        </description>
+        <leaf name="url">
+          <type name="string"/>
+        </leaf>
+        <leaf name="ttl">
+          <type name="uint16"/>
+          <units name="seconds"/>
+        </leaf>
+        <leaf-list name="field">
+          <type name="string"/>
+          <description>
+            <text>The fields to be POSTed, includes the file content. See RFC2388</text>
+          </description>
+        </leaf-list>
+      </container>
+    </input>
+  </rpc>
+  <container name="diagnosis">
+    <list name="debug-scripts">
+      <key value="name"/>
+      <leaf name="name">
+        <type name="string">
+          <pattern value="[0-9a-zA-Z_!@%=,\-\+]+\.zysh"/>
+          <length value="1..32"/>
+        </type>
+      </leaf>
+      <leaf name="script">
+        <type name="binary"/>
+      </leaf>
+    </list>
+  </container>
+</module>

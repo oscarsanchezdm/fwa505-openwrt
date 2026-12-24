@@ -1,0 +1,9 @@
+Package: sensor
+Version: 2.0
+Depends: libc, libstdcpp6
+Source: package/mtk/libs/sensor
+SourceName: sensor
+Section: libs
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 9848
+Description:  sensor library

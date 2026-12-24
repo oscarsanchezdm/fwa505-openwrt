@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<device>
+	<name>nebula-clock</name>
+	<data-models>
+		<model-main>
+			<path>/usr/share/nebula-clock/nebula-clock.yin</path>
+			<transapi>/usr/lib/libnebula-clock.so</transapi>
+		</model-main>
+	</data-models>
+	<repo>
+		<type>file</type>
+		<path>/var/netopeer/netopeer/nebula-clock.xml</path>
+	</repo>
+</device>

@@ -1,0 +1,9 @@
+Package: live-tool-daemon
+Version: 1.0
+Depends: libc, zld-files, libnetconf
+Source: package/opal/private/zyxel/nebula-cpe-pkg/live-tool-daemon
+SourceName: live-tool-daemon
+Section: opt
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 5232
+Description:  Nebula live tool daemon

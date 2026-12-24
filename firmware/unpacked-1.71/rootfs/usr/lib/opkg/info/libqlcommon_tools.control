@@ -1,0 +1,10 @@
+Package: libqlcommon_tools
+Version: 1.0-1
+Depends: libc, libpthread
+Source: package/quectel/ql_tool/common_tool
+SourceName: libqlcommon_tools
+License: GPL-2.0
+Section: Quectel Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 6725
+Description:  libqlcommon_tools

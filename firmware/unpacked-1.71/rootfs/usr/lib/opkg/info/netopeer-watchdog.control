@@ -1,0 +1,9 @@
+Package: netopeer-watchdog
+Version: 1.0
+Depends: libc, libjson-c, zcfg, libzcfg_fe_rdm_access, libzcfg_msg
+Source: package/opal/private/zyxel/nebula-cpe-pkg/netopeer-watchdog
+SourceName: netopeer-watchdog
+Section: opt
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 6195
+Description:  Nebula netopeer watchdog

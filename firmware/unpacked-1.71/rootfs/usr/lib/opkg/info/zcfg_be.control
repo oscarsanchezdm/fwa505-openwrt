@@ -1,0 +1,9 @@
+Package: zcfg_be
+Version: 2.0-1
+Depends: libc, libzyutil
+Source: package/opal/private/zyxel/zcfg_be
+SourceName: zcfg_be
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 463100
+Description:  Support Super WAN Management

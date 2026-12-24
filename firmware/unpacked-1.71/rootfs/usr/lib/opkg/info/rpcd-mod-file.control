@@ -1,0 +1,11 @@
+Package: rpcd-mod-file
+Version: 2020-05-26-67c8a3fd-2
+Depends: libc, libubus20210603, libubox20191228, rpcd
+Source: package/system/rpcd
+SourceName: rpcd-mod-file
+License: ISC
+Section: utils
+Maintainer: Jo-Philipp Wich <jo@mein.io>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 8077
+Description:  Provides ubus calls for file and directory operations.

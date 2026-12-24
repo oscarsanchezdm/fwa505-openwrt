@@ -1,0 +1,10 @@
+Package: quectel_atcmd
+Version: 1.0-1
+Depends: libc, mipc, uci, libuci20130104, libpthread, mtk_nvram, mnld, libqlcommon_tools, ql-slic, libql_qlog, libjson-c, bluedroid, libcurl4
+Source: package/quectel/quectel_atcmd
+SourceName: quectel_atcmd
+License: GPL-2.0
+Section: Quectel Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 58019
+Description:  This packge for quectel_atcmd

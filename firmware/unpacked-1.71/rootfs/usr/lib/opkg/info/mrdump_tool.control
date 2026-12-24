@@ -1,0 +1,9 @@
+Package: mrdump_tool
+Version: 1.0-1
+Depends: libc, zlib, libnandapi
+Source: package/mtk/utils/mrdump/mrdump_tool
+SourceName: mrdump_tool
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 22298
+Description:  mrdump tool and host command -utils.

@@ -1,0 +1,10 @@
+Package: alsa-utils-seq
+Version: 1.1.7-1
+Depends: libc, alsa-lib, libpthread
+Source: package/sound/alsa-utils
+SourceName: alsa-utils-seq
+Section: sound
+Maintainer: Ted Hess <thess@kitschensync.net>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 70138
+Description:  ALSA sequencer utilities

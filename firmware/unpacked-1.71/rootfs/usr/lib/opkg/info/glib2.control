@@ -1,0 +1,10 @@
+Package: glib2
+Version: 2.58.3-5
+Depends: libc, zlib, libpthread, libffi, libattr
+Source: package/libs/glib2
+SourceName: glib2
+Section: libs
+Maintainer: Peter Wagner <tripolar@gmx.at>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 1077703
+Description:  The GLib library of C routines

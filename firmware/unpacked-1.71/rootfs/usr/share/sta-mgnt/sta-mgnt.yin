@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:sta-mgnt="http://yang.dev.zyxel.com/ns/nebula/dev/sta-mgnt" xmlns:inet="urn:ietf:params:xml:ns:yang:ietf-inet-types" xmlns:yang="urn:ietf:params:xml:ns:yang:ietf-yang-types" name="sta-mgnt">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/dev/sta-mgnt"/>
+  <prefix value="sta-mgnt"/>
+  <import module="ietf-inet-types">
+    <prefix value="inet"/>
+  </import>
+  <import module="ietf-yang-types">
+    <prefix value="yang"/>
+  </import>
+  <organization>
+    <text>ZyXEL Communications Corp.</text>
+  </organization>
+  <revision date="2021-05-21">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <container name="sta-mgnt">
+    <config value="false"/>
+    <leaf name="epoch">
+      <description>
+        <text>The 64-bit Epoch time when the data is accessed</text>
+      </description>
+      <type name="uint64"/>
+    </leaf>
+    <list name="stations">
+      <key value="mac"/>
+      <leaf name="mac">
+        <type name="yang:mac-address"/>
+      </leaf>
+      <leaf name="ssid">
+        <type name="string"/>
+      </leaf>
+      <leaf name="security">
+        <type name="string"/>
+        <description>
+          <text>Station security:Open/WPA2-Personal</text>
+        </description>
+      </leaf>
+      <leaf name="capability">
+        <type name="string"/>
+      </leaf>
+      <leaf name="signal">
+        <type name="int8"/>
+        <units name="dBm"/>
+      </leaf>
+      <leaf name="channel">
+        <type name="uint16"/>
+      </leaf>
+      <leaf name="ipv4">
+        <type name="inet:ipv4-address"/>
+      </leaf>
+      <leaf name="tx-rate">
+        <type name="uint16"/>
+        <units name="Mbps"/>
+      </leaf>
+      <leaf name="tx">
+        <type name="uint64"/>
+      </leaf>
+      <leaf name="rx-rate">
+        <type name="uint16"/>
+        <units name="Mbps"/>
+      </leaf>
+      <leaf name="rx">
+        <type name="uint64"/>
+      </leaf>
+    </list>
+  </container>
+</module>

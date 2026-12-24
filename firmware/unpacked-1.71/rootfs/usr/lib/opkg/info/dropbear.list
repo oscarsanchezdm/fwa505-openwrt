@@ -1,0 +1,11 @@
+/usr/bin/dbclient
+/etc/dropbear/dropbear_ed25519_host_key
+/etc/dropbear/dropbear_rsa_host_key
+/etc/init.d/dropbear
+/usr/bin/dropbearkey
+/etc/config/openssl.cnf
+/etc/dropbear/dropbear_ecdsa_host_key
+/etc/config/dropbear
+/usr/sbin/dropbear
+/etc/pam.d/sshd
+/lib/upgrade/keep.d/dropbear

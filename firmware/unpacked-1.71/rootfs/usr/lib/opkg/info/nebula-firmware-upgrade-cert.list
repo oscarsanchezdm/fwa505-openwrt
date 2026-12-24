@@ -1,0 +1,4 @@
+/usr/sbin/nebula-firmware-upgrade-cert.sh
+/etc/netopeer/cert/cacert.buildin.pem
+/data/netopeer/cacert.pem
+/etc/netopeer/cert/cacert.pem

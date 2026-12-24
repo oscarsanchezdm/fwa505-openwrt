@@ -1,0 +1,9 @@
+Package: zyMAPLog
+Version: 1.0
+Depends: libc
+Source: package/opal/private/zyxel/zyMAPLog
+SourceName: zyMAPLog
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 5330
+Description:  zyMAPLog

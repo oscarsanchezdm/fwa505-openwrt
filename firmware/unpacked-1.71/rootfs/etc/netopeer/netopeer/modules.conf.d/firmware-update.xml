@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<device>
+	<name>firmware-update</name>
+	<data-models>
+		<model-main>
+			<path>/usr/share/firmware-update/firmware-update.yin</path>
+			<transapi>/usr/lib/libfirmware-update.so</transapi>
+		</model-main>
+	</data-models>
+	<repo>
+		<type>file</type>
+		<path>/var/netopeer/netopeer/firmware-update.xml</path>
+	</repo>
+</device>

@@ -1,0 +1,9 @@
+Package: ztr143
+Version: 1.0-1
+Depends: libc, libpthread, libzcfg_fe_rdm_access, libzcfg_fe_rdm_struct, libzcfg_fe_rdm_string, libzyutil
+Source: package/opal/private/zyxel/ztr143
+SourceName: ztr143
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 22659
+Description:  ZyXEL TR-143 app

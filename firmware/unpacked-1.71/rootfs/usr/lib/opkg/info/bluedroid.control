@@ -1,0 +1,9 @@
+Package: bluedroid
+Version: 6.0.0
+Depends: libc, zlib, libstdcpp6
+Source: package/mtk/system/bt/bluetooth_tool
+SourceName: bluedroid
+Section: libs
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 1283129
+Description:  mtk bluedroid library

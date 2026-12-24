@@ -1,0 +1,9 @@
+Package: ztr69cmd
+Version: 1.0-1
+Depends: libc, libpthread, ztr69, libzcfg_fe_dal
+Source: package/opal/private/zyxel/ztr69cmd
+SourceName: ztr69cmd
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 4767
+Description:  ZyXEL TR-069 Command Daemon

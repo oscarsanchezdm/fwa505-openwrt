@@ -1,0 +1,9 @@
+Package: mtk_nvram
+Version: 1.0-1
+Depends: libc, libubox20191228
+Source: package/mtk/system/mtk_nvram
+SourceName: mtk_nvram
+Section: sys
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 87292
+Description:  This package for mtk nvram implementation

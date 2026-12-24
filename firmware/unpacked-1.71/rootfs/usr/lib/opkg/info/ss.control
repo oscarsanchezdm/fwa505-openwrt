@@ -1,0 +1,11 @@
+Package: ss
+Version: 5.0.0-2.1
+Depends: libc, libnl-tiny, libelf1, libcap
+Source: package/network/utils/iproute2
+SourceName: ss
+License: GPL-2.0
+Section: net
+Maintainer: Russell Senior <russell@personaltelco.net>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 42610
+Description:  Socket statistics utility

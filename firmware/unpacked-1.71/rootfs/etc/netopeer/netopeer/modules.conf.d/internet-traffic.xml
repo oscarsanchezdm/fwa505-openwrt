@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<device>
+	<name>internet-traffic</name>
+	<data-models>
+		<model-main>
+			<path>/usr/share/internet-traffic/internet-traffic.yin</path>
+			<transapi>/usr/lib/libinternet-traffic.so</transapi>
+		</model-main>
+	</data-models>
+	<repo>
+		<type>file</type>
+		<path>/var/netopeer/netopeer/internet-traffic.xml</path>
+	</repo>
+</device>

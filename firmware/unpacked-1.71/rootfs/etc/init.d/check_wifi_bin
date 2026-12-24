@@ -1,0 +1,29 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2010 OpenWrt.org
+
+START=09
+
+WIFI_BIN_PATH=/mnt/vendor/nvcfg
+
+#WIFI_BIN_NAME_24G=MT7915_EEPROM_2.4G.bin
+#WIFI_BIN_NAME_5G=MT7915_EEPROM_5G.bin
+WIFI_BIN_NAME=MT7915D_EEPROM.bin
+
+#WIFI_BIN_SIZE_24G=`ls -l $WIFI_BIN_PATH/$WIFI_BIN_NAME_5G | awk '{print $5}'`
+#WIFI_BIN_SIZE_5G=`ls -l $WIFI_BIN_PATH/$WIFI_BIN_NAME_24G | awk '{print $5}'`
+WIFI_BIN_SIZE=`ls -l $WIFI_BIN_PATH/$WIFI_BIN_NAME | awk '{print $5}'`
+
+start() {
+	echo "Check WiFi BIN file..." > /dev/console
+	if [ ! -f $WIFI_BIN_PATH/$WIFI_BIN_NAME ];then
+		echo "WIFI BIN file does not exist in /mnt/vendor/nvcfg, copy the BIN file from /lib/firmware" > /dev/console
+		cp /lib/firmware/MT7915D_EEPROM_default.bin $WIFI_BIN_PATH/$WIFI_BIN_NAME
+	fi
+
+	#Check if the wifi bin file size is zero
+	if [ -f $WIFI_BIN_PATH/$WIFI_BIN_NAME ] && [ "$WIFI_BIN_SIZE" -eq "0" ]; then
+		echo "WIFI BIN file size is zero, copy the BIN file from /lib/firmware" > /dev/console
+		cp -f /lib/firmware/MT7915D_EEPROM_default.bin $WIFI_BIN_PATH/$WIFI_BIN_NAME
+	fi
+
+}

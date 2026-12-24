@@ -1,0 +1,9 @@
+Package: libzos
+Version: 1.0-1
+Depends: libc, libzlog
+Source: package/opal/public/zyxel/libzos
+SourceName: libzos
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 5207
+Description:  OS porting layer

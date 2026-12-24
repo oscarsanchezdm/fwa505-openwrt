@@ -1,0 +1,10 @@
+Package: kmod-pppox
+Version: 4.19.205-1
+Depends: kernel (=4.19.205-1-a65a362345b095765d1d379d2a7859b5), kmod-ppp
+Source: package/kernel/linux
+SourceName: kmod-pppox
+License: GPL-2.0
+Section: kernel
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 105
+Description:  Kernel helper module for PPPoE and PPTP support

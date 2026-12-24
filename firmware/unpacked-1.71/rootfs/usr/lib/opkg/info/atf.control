@@ -1,0 +1,9 @@
+Package: atf
+Version: 1
+Depends: libc
+Source: package/mtk/firmware/trustzone/atf
+SourceName: atf
+Section: firmware
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 105
+Description:  MT6880/MT6890 ATF (ARM Trusted Firmware)

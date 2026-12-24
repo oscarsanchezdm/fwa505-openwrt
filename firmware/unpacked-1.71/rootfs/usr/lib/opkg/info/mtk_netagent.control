@@ -1,0 +1,9 @@
+Package: mtk_netagent
+Version: 1.0-1
+Depends: libc, libstdcpp6, mipc, libubox20191228, libubus20210603, uci
+Source: package/mtk/system/netagent
+SourceName: mtk_netagent
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 74887
+Description:  NetAgent for network interface config

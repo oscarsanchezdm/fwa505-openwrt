@@ -1,0 +1,9 @@
+Package: mtk_phonecall_ioplugin
+Version: 1
+Depends: libc, alsa-lib, audio-ctrl-service
+Source: package/mtk/system/audio/mtk_phonecall_ioplugin
+SourceName: mtk_phonecall_ioplugin
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 8070
+Description:  An program to query info from phonecall ioplugin

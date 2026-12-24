@@ -1,0 +1,20 @@
+# MTK vid=0x0e8d pid=0x2028
+# MTK meta_vid=0x0e8d meta_pid=0x202d 
+
+config usb 'adb'
+	option serial '0123456789ABCDEF'
+
+config usb 'config'
+	option mipcboot '0'
+
+config usb 'vid'
+	option vid '0x2c7c'
+
+config usb 'pid'
+	option pid '0x7003'	
+
+config usb 'm_vid'
+	option m_vid '0x2c7c'
+
+config usb 'm_pid'
+	option m_pid '0x7003'		

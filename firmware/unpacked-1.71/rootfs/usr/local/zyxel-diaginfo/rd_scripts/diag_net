@@ -1,0 +1,3 @@
+#!/bin/sh
+
+./tools/debug_info < ./conf/debug_net.cmd

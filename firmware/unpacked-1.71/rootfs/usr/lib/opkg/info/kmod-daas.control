@@ -1,0 +1,10 @@
+Package: kmod-daas
+Version: 4.19.205+1.0-1
+Depends: kernel (=4.19.205-1-a65a362345b095765d1d379d2a7859b5), zld-files
+Source: package/opal/private/zyxel/nebula-cpe-pkg/daas
+SourceName: kmod-daas
+License: Zyxel Proprietary
+Section: kernel
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 3060
+Description:  ProWLAN DAAS Module

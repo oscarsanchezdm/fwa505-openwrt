@@ -1,0 +1,10 @@
+Package: aee
+Version: 1.0-1
+Depends: libc, zlib, libpthread, libunwind8, libccci, libstdcpp6
+Source: package/mtk/devel/ee_engine
+SourceName: aee
+Section: MTK Properties
+Maintainer: Weiwei zhang<weiwei.zhang@mediatek.com>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 101294
+Description:  This package for aee.

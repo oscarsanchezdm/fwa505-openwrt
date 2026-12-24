@@ -1,0 +1,9 @@
+Package: mcf_cmd
+Version: 1.0-1
+Depends: libc, mipc
+Source: package/mtk/utils/mcf_cmd
+SourceName: mcf_cmd
+Section: utils
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 5916
+Description:  mcf cmd

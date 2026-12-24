@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:cellwan-status="http://yang.dev.zyxel.com/ns/nebula/dev/cellwan-status" xmlns:inet="urn:ietf:params:xml:ns:yang:ietf-inet-types" xmlns:yang="urn:ietf:params:xml:ns:yang:ietf-yang-types" name="cellwan-status">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/dev/cellwan-status"/>
+  <prefix value="cellwan-status"/>
+  <import module="ietf-inet-types">
+    <prefix value="inet"/>
+  </import>
+  <import module="ietf-yang-types">
+    <prefix value="yang"/>
+  </import>
+  <organization>
+    <text>Zyxel Communications Corporation</text>
+  </organization>
+  <revision date="2021-05-21">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <container name="cellwan-status">
+    <config value="false"/>
+    <leaf name="epoch">
+      <description>
+        <text>The 64-bit Epoch time when the data is accessed</text>
+      </description>
+      <type name="uint64"/>
+    </leaf>
+    <leaf name="mode">
+      <type name="string"/>
+    </leaf>
+    <leaf name="status">
+      <type name="string"/>
+    </leaf>
+    <leaf name="ipv4-address">
+      <type name="inet:ipv4-address"/>
+    </leaf>
+    <list name="dns-list">
+      <key value="ipv4-dns"/>
+      <leaf name="ipv4-dns">
+        <type name="inet:ipv4-address"/>
+      </leaf>
+    </list>
+    <leaf name="ipv6-address">
+      <type name="inet:ipv6-address"/>
+    </leaf>
+    <list name="dnsv6-list">
+      <key value="ipv6-dns"/>
+      <leaf name="ipv6-dns">
+        <type name="inet:ipv6-address"/>
+      </leaf>
+    </list>
+    <leaf name="access-tech">
+      <type name="string"/>
+    </leaf>
+    <leaf name="signal">
+      <type name="int8"/>
+      <units name="dBm"/>
+    </leaf>
+  </container>
+</module>

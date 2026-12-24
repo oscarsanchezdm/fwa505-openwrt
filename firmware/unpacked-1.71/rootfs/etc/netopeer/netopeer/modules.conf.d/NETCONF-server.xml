@@ -1,0 +1,16 @@
+<device>
+	<name>NETCONF-server</name>
+	<data-models>
+		<model>
+			<path>/var/netopeer/netopeer/cfgnetopeer/ietf-x509-cert-to-name.yin</path>
+		</model>
+		<model-main>
+			<path>/var/netopeer/netopeer/cfgnetopeer/ietf-netconf-server.yin</path>
+			<feature>tls</feature><feature>inbound-tls</feature><feature>outbound-tls</feature>
+		</model-main>
+	</data-models>
+	<repo>
+		<type>file</type>
+		<path>/var/netopeer/netopeer/cfgnetopeer/datastore-server.xml</path>
+	</repo>
+</device>

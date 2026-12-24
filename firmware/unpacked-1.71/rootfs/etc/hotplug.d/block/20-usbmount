@@ -1,0 +1,49 @@
+#!/bin/ash
+#
+# XXX: support only one device with single vfat partition (FAT32)
+
+dev=$DEVICENAME
+echo "$DEVICENAME" | grep -q 'sda[1-9]*'
+if [ $? -ne 0 ]; then
+	exit 0
+fi
+
+echo "====> [$SUBSYSTEM: $ACTION@$DEVPATH]" > /dev/console
+# XXX: Get mount point in smb.conf, which is expected as /mnt/xxxx format 
+dir=`grep path /etc/samba/smb.conf | awk 'BEGIN {FS="= "} {print $2}'`
+case "$ACTION" in
+    add)
+        # if ntfs/vfat/hfsplus mountable
+        fstype=`lsblk --nodeps -P -o FSTYPE /dev/$dev | awk 'BEGIN {FS="\""} {print $2}'`
+        [ -z "$fstype" ] && exit 0
+
+        [ -d $dir ] || mkdir -m 777 -p $dir
+        mount_res=false
+        if [ "$fstype" == "vfat" ]; then
+            mount -t vfat -o umask=000,flush,utf8=1,rw /dev/$dev $dir
+            [ $? -eq 0 ] && mount_res=ok
+        elif [ "$fstype" == "ntfs" ]; then
+            ntfs-3g -o use_ino,direct_io,big_writes,flush /dev/$dev $dir
+            [ $? -eq 0 ] && mount_res=ok
+        elif [ "$fstype" == "hfsplus" ]; then
+            mount -t hfsplus -o force,rw /dev/$dev $dir
+            [ $? -eq 0 ] && mount_res=ok
+        fi
+
+        if [ $mount_res != "ok" ]; then
+            rmdir $dir
+            echo "Error: Failed to mount /dev/$dev with $fstype" > /dev/console
+            exit 1;
+        fi
+        # leave to SetStables.sh if just boot
+        [ -e /tmp/BackendReady ] || exit 0
+        echo "$1: mount /dev/$dev to $dir and start samba ..." > /dev/console
+        /etc/init.d/smbd.sh start
+        ;;
+    remove)
+        /etc/init.d/smbd.sh stop
+        umount $dir
+        rmdir $dir
+        echo "$1: umount /dev/$dev and stop samba ..." > /dev/console
+        ;;
+esac

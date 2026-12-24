@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:schedule-reboot="http://yang.dev.zyxel.com/ns/nebula/dev/schedule-reboot" name="schedule-reboot">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/dev/schedule-reboot"/>
+  <prefix value="schedule-reboot"/>
+  <organization>
+    <text>Zyxel Communications Corporation</text>
+  </organization>
+  <revision date="2023-06-02">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <container name="schedule-reboot">
+    <leaf name="enable">
+      <type name="boolean"/>
+      <default value="false"/>
+    </leaf>
+    <leaf name="reboot-time">
+      <description>
+        <text>[00-23]:[00-59] </text>
+      </description>
+      <type name="string"/>
+    </leaf>
+    <leaf name="sun">
+      <type name="boolean"/>
+      <default value="false"/>
+    </leaf>
+    <leaf name="mon">
+      <type name="boolean"/>
+      <default value="false"/>
+    </leaf>
+    <leaf name="tue">
+      <type name="boolean"/>
+      <default value="false"/>
+    </leaf>
+    <leaf name="wed">
+      <type name="boolean"/>
+      <default value="false"/>
+    </leaf>
+    <leaf name="thu">
+      <type name="boolean"/>
+      <default value="false"/>
+    </leaf>
+    <leaf name="fri">
+      <type name="boolean"/>
+      <default value="false"/>
+    </leaf>
+    <leaf name="sat">
+      <type name="boolean"/>
+      <default value="false"/>
+    </leaf>
+  </container>
+</module>

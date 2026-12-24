@@ -1,0 +1,10 @@
+Package: pam_debugauth
+Version: 1.0
+Depends: libc, libopenssl1, libpam
+Source: package/opal/private/zyxel/nebula-cpe-pkg/pam_debugauth
+SourceName: pam_debugauth
+License: Zyxel Proprietary
+Section: opt
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 8280
+Description:  PAM module for Debug authentication

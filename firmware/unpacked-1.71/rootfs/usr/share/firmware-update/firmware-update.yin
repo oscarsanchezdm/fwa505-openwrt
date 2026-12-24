@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:firmware-update="http://yang.dev.zyxel.com/ns/nebula/dev/firmware-update" xmlns:inet="urn:ietf:params:xml:ns:yang:ietf-inet-types" name="firmware-update">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/dev/firmware-update"/>
+  <prefix value="firmware-update"/>
+  <import module="ietf-inet-types">
+    <prefix value="inet"/>
+  </import>
+  <organization>
+    <text>ZyXEL Communications Corporation</text>
+  </organization>
+  <description>
+    <text>This module defines the data model to update device's firmware</text>
+  </description>
+  <revision date="2015-06-30">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <container name="firmware-update">
+    <leaf name="firmware-url">
+      <type name="inet:uri"/>
+    </leaf>
+    <leaf name="job-id">
+      <type name="string"/>
+    </leaf>
+    <leaf name="error-reporting-url">
+      <type name="inet:uri"/>
+    </leaf>
+    <leaf name="target-silo">
+      <type name="uint8">
+        <range value="1..16"/>
+      </type>
+    </leaf>
+    <leaf name="reboot-after-updated">
+      <type name="boolean"/>
+    </leaf>
+    <leaf name="silos">
+      <config value="false"/>
+      <type name="uint8">
+        <range value="1..16"/>
+      </type>
+    </leaf>
+    <leaf name="current-silo">
+      <config value="false"/>
+      <type name="uint8">
+        <range value="1..16"/>
+      </type>
+    </leaf>
+    <leaf name="require-reboot">
+      <config value="false"/>
+      <type name="boolean"/>
+    </leaf>
+    <leaf name="firmware-update-status">
+      <config value="false"/>
+      <type name="enumeration">
+        <enum name="not-initialized"/>
+        <enum name="downloading"/>
+        <enum name="download-error"/>
+        <enum name="firwmare-error"/>
+        <enum name="update-error"/>
+        <enum name="upgraded"/>
+      </type>
+    </leaf>
+  </container>
+</module>

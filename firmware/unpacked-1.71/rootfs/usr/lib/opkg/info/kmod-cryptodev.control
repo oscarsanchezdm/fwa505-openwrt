@@ -1,0 +1,13 @@
+Package: kmod-cryptodev
+Version: 4.19.205+1.10-mt6890-1
+Depends: kernel (=4.19.205-1-a65a362345b095765d1d379d2a7859b5), kmod-crypto-authenc, kmod-crypto-hash
+Source: package/kernel/cryptodev-linux
+SourceName: kmod-cryptodev
+License: GPL-2.0
+LicenseFiles: COPYING
+Section: kernel
+Maintainer: Ansuel Smith <ansuelsmth@gmail.com>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 23957
+Description:  This is a driver for that allows to use the Linux kernel supported
+ hardware ciphers by user-space applications.

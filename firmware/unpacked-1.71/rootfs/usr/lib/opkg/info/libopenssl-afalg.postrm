@@ -1,0 +1,5 @@
+#!/bin/sh
+[ -n "${IPKG_INSTROOT}" ] && exit 0
+uci delete openssl.afalg
+uci commit openssl
+/etc/init.d/openssl reload

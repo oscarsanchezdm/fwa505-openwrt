@@ -1,0 +1,13 @@
+cfg wlan get
+cfg wifi_client_list get
+cfg wlan_site_survey get
+cfg wlan_scheduler get
+cfg wlan_sch_access get
+cfg cellwan get
+cfg cellwan_sim get
+cfg cellwan_band get
+cfg cellwan_plmn get
+cfg cellwan_psru get
+cfg cellwan_mgmt get
+cfg cellwan_status get
+cfg cellwan_wait_state get

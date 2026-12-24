@@ -1,0 +1,9 @@
+Package: ql-netd
+Version: 1.0-1
+Depends: libc, mipc, libubox20191228, libubus20210603, libjson-c, libdtmf_detect, libuci20130104, uci, libql_qlog
+Source: package/quectel/telephony/ql-netd
+SourceName: ql-netd
+Section: Quectel Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 102437
+Description:  Telephony Adaptation Service Program

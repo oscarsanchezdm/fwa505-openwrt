@@ -1,0 +1,111 @@
+[
+  {
+    "action": "Set",
+    "objoid": "RDM_OID_LOG_SETTING",
+    "objiid": "[0,0,0,0,0,0]",
+    "obj": {
+      "Enable":true,
+    }
+  },
+  {
+    "action": "Set",
+    "objoid": "RDM_OID_LOG_CATEGORY",
+    "objiid": "[1,1,0,0,0,0]",
+    "obj": {
+      "Enable":true,
+    }
+  },
+  {
+    "action": "Set",
+    "objoid": "RDM_OID_LOG_CATEGORY",
+    "objiid": "[1,4,0,0,0,0]",
+    "obj": {
+      "Enable":true,
+    }
+  },
+  {
+    "action": "Set",
+    "objoid": "RDM_OID_LOG_CATEGORY",
+    "objiid": "[1,5,0,0,0,0]",
+    "obj": {
+      "Enable":true,
+    }
+  },
+  {
+    "action": "Set",
+    "objoid": "RDM_OID_LOG_CATEGORY",
+    "objiid": "[1,6,0,0,0,0]",
+    "obj": {
+      "Enable":true,
+    }
+  },
+  {
+    "action": "Set",
+    "objoid": "RDM_OID_LOG_CATEGORY",
+    "objiid": "[1,7,0,0,0,0]",
+    "obj": {
+      "Enable":true,
+    }
+  },
+  {
+    "action": "Add",
+    "objoid": "RDM_OID_LOG_CATEGORY",
+    "objiid": "[1,0,0,0,0,0]",
+    "key": "Name",
+    "obj": {
+      "Enable":true,
+      "Level":0,
+      "Name":"nebula",
+      "Describe":"Nebula",
+      "Filter":"program(\"netopeer|ntpclient\")"
+    }
+  },
+  {
+    "action": "Set",
+    "objoid": "RDM_OID_LOG_CATEGORY",
+    "objiid": "[2,2,0,0,0,0]",
+    "obj": {
+      "Enable":true,
+    }
+  },
+  {
+    "action": "Set",
+    "objoid": "RDM_OID_LOG_CATEGORY",
+    "objiid": "[2,3,0,0,0,0]",
+    "obj": {
+      "Enable":true,
+    }
+  },
+  {
+    "action": "Set",
+    "objoid": "RDM_OID_LOG_CATEGORY",
+    "objiid": "[2,4,0,0,0,0]",
+    "obj": {
+      "Enable":true,
+    }
+  },
+  {
+   "action": "Set",
+   "objoid": "RDM_OID_EASY_MESH",
+   "objiid": "[0,0,0,0,0,0]",
+   "obj": {
+     "Enable":false,
+   }
+  },
+  {
+   "action": "Set",
+   "objoid": "RDM_OID_ZY_LOG_CFG_GP",
+   "objiid": "[2,0,0,0,0,0]",
+   "obj": {
+     "Page": "Broadband,Wireless,Home_Networking,Routing,NAT,DNS,IGMP_MLD,Vlan_Group,USB_Service,Firewall,MAC_Filter,Certificates,PPTP_VPN,Log,Traffic_Status,ARP_Table,Routing_Table,CellWan_Status,System,User_Account,Remote_MGMT,TR-064,TR-069_Client,Time,Email_Notify,Log_Setting,Firmware_Upgrade,Backup_Restore,Reboot,Diagnostic_id,Status,NATSession_handle,RoutingTable_handle,ARPTable_handle,wps_status_handle,WLAN_Table,Parental_Control,Nebula,Regulations"
+   }
+  },
+  {
+   "action": "Set",
+   "objoid": "RDM_OID_ZY_LOG_CFG_GP_ACCOUNT",
+   "objiid": "[2,1,0,0,0,0]",
+   "obj": {
+     "Page": "Broadband,Wireless,Home_Networking,Routing,NAT,DNS,IGMP_MLD,Vlan_Group,USB_Service,Firewall,MAC_Filter,Certificates,PPTP_VPN,Log,Traffic_Status,ARP_Table,Routing_Table,CellWan_Status,System,User_Account,Remote_MGMT,TR-064,TR-069_Client,Time,Email_Notify,Log_Setting,Firmware_Upgrade,Backup_Restore,Reboot,Diagnostic_id,Status,NATSession_handle,RoutingTable_handle,ARPTable_handle,wps_status_handle,WLAN_Table,Parental_Control,Nebula,Regulations"
+   }
+  }
+]

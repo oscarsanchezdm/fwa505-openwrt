@@ -1,0 +1,9 @@
+Package: libeventlog
+Version: 0.2.10-2
+Depends: libc
+Source: package/opal/public/other/eventlog
+SourceName: libeventlog
+Section: libs
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 7525
+Description:  A new API to format and send structured log messages.

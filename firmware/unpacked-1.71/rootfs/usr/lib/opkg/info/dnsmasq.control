@@ -1,0 +1,11 @@
+Package: dnsmasq
+Version: 2.85-3
+Depends: libc
+Source: package/opal/public/gplv2/dnsmasq
+SourceName: dnsmasq
+License: GPLv2
+LicenseFiles: COPYING
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 124223
+Description:  It is intended to provide coupled DNS and DHCP service to a LAN.

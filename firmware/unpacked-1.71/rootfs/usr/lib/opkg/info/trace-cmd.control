@@ -1,0 +1,10 @@
+Package: trace-cmd
+Version: v2.6.1-1
+Depends: libc
+Source: package/devel/trace-cmd
+SourceName: trace-cmd
+License: GPL-2.0
+Section: devel
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 144191
+Description:  Linux trace command line utility

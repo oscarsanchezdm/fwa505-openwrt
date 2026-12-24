@@ -1,0 +1,11 @@
+/etc/init.d/pubKey.sh
+/etc/rc3.d/S46disable_lan
+/etc/init.d/zcmd.sh
+/etc/rc3.d/S03pubkey
+/etc/pubKey.pem
+/bin/zcmd
+/etc/init.d/zz_rc3init
+/etc/rc3.d/S50zcmd
+/etc/init.d/disable_lan.sh
+/etc/profile.d/ld_export.sh
+/etc/init.d/SetStable.sh

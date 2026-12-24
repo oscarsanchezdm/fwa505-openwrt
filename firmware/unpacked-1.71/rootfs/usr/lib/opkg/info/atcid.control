@@ -1,0 +1,9 @@
+Package: atcid
+Version: 1.0-1
+Depends: libc, mipc, libstdcpp6, libuci20130104, quectel_atcmd
+Source: package/mtk/system/atcid
+SourceName: atcid
+Section: sys
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 37366
+Description:  This package for USB at command.

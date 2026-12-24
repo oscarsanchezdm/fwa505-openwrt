@@ -1,0 +1,13 @@
+Package: procps-ng-vmstat
+Version: 3.3.15-2
+Depends: libc, procps-ng
+Alternatives: 200:/usr/bin/vmstat:/usr/bin/procps-ng-vmstat
+Source: package/utils/procps-ng
+SourceName: procps-ng-vmstat
+License: GPL-2.0
+LicenseFiles: COPYING COPYING.LIB
+Section: utils
+Maintainer: Gergely Kiss <mail.gery@gmail.com>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 10570
+Description:  Installs the applet vmstat.

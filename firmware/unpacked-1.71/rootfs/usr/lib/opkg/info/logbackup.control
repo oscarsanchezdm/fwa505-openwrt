@@ -1,0 +1,9 @@
+Package: logbackup
+Version: 1
+Depends: libc, zcfg
+Source: package/opal/private/zyxel/logbackup
+SourceName: logbackup
+Section: base
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 6691
+Description:  Periodic backup log(script+crontab)

@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<device>
+	<name>home-networking</name>
+	<data-models>
+		<model-main>
+			<path>/usr/share/home-networking/home-networking.yin</path>
+			<transapi>/usr/lib/libhome-networking.so</transapi>
+		</model-main>
+	</data-models>
+	<repo>
+		<type>file</type>
+		<path>/var/netopeer/netopeer/home-networking.xml</path>
+	</repo>
+</device>

@@ -1,0 +1,9 @@
+Package: dconfig
+Version: 1.0-1
+Depends: libc, libstdcpp6, libblkid1, libxml2, dtc
+Source: package/mtk/utils/doeapp
+SourceName: dconfig
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 25855
+Description:  doeapp/dconfig -utils.

@@ -1,0 +1,8 @@
+/sbin/log_filter.sh
+/sbin/nvlog.sh
+/usr/bin/LogCfg
+/sbin/debug_default.sh
+/etc/init.d/savelog
+/usr/bin/logbackup.sh
+/etc/crontab.x/logbackup
+/sbin/debug.sh

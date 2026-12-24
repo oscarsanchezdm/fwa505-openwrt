@@ -1,0 +1,9 @@
+Package: libzcfg_fe_rdm_access
+Version: 1.0-1
+Depends: libc
+Source: package/opal/public/zyxel/libzcfg_fe_rdm_access
+SourceName: libzcfg_fe_rdm_access
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 6491
+Description:  ZyXEL Configuration Management Frontend Data Model Access Library 

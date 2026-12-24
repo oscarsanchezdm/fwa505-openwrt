@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:internet-traffic="http://yang.dev.zyxel.com/ns/nebula/dev/internet-traffic" name="internet-traffic">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/dev/internet-traffic"/>
+  <prefix value="internet-traffic"/>
+  <organization>
+    <text>Zyxel Communications Corporation</text>
+  </organization>
+  <revision date="2021-05-21">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <container name="internet-traffic">
+    <leaf name="epoch">
+      <description>
+        <text>The 64-bit Epoch time when the data is accessed</text>
+      </description>
+      <type name="uint64"/>
+    </leaf>
+    <container name="wan">
+      <config value="false"/>
+      <leaf name="total-tx-bytes">
+        <type name="uint64"/>
+        <units name="Byte"/>
+        <description>
+          <text>All eth tatol Tx packets.(in bytes)</text>
+        </description>
+      </leaf>
+      <leaf name="total-rx-bytes">
+        <type name="uint64"/>
+        <units name="Byte"/>
+        <description>
+          <text>All eth tatol Rx packets.(in bytes)</text>
+        </description>
+      </leaf>
+      <list name="interface">
+        <key value="name"/>
+        <leaf name="name">
+          <type name="string"/>
+        </leaf>
+        <leaf name="tx-data">
+          <type name="uint32"/>
+          <description>
+            <text>tx data packets</text>
+          </description>
+        </leaf>
+        <leaf name="tx-error">
+          <type name="uint32"/>
+          <description>
+            <text>tx error packets</text>
+          </description>
+        </leaf>
+        <leaf name="tx-drop">
+          <type name="uint32"/>
+          <description>
+            <text>tx drop packets</text>
+          </description>
+        </leaf>
+        <leaf name="rx-data">
+          <type name="uint32"/>
+          <description>
+            <text>rx data packets</text>
+          </description>
+        </leaf>
+        <leaf name="rx-error">
+          <type name="uint32"/>
+          <description>
+            <text>rx error packets</text>
+          </description>
+        </leaf>
+        <leaf name="rx-drop">
+          <type name="uint32"/>
+          <description>
+            <text>tx drop packets</text>
+          </description>
+        </leaf>
+      </list>
+    </container>
+    <container name="lan">
+      <config value="false"/>
+      <leaf name="tx-bytes">
+        <type name="uint64"/>
+        <units name="Byte"/>
+        <description>
+          <text>All eth tatol Tx packets.(in bytes)</text>
+        </description>
+      </leaf>
+      <leaf name="rx-bytes">
+        <type name="uint64"/>
+        <units name="Byte"/>
+        <description>
+          <text>All eth tatol Rx packets.(in bytes)</text>
+        </description>
+      </leaf>
+      <leaf name="tx-data">
+        <type name="uint32"/>
+        <description>
+          <text>tx data packets</text>
+        </description>
+      </leaf>
+      <leaf name="tx-error">
+        <type name="uint32"/>
+        <description>
+          <text>tx error packets</text>
+        </description>
+      </leaf>
+      <leaf name="tx-drop">
+        <type name="uint32"/>
+        <description>
+          <text>tx drop packets</text>
+        </description>
+      </leaf>
+      <leaf name="rx-data">
+        <type name="uint32"/>
+        <description>
+          <text>rx data packets</text>
+        </description>
+      </leaf>
+      <leaf name="rx-error">
+        <type name="uint32"/>
+        <description>
+          <text>rx error packets</text>
+        </description>
+      </leaf>
+      <leaf name="rx-drop">
+        <type name="uint32"/>
+        <description>
+          <text>tx drop packets</text>
+        </description>
+      </leaf>
+    </container>
+    <container name="wlan">
+      <config value="false"/>
+      <list name="interface">
+        <key value="name"/>
+        <leaf name="name">
+          <type name="string"/>
+        </leaf>
+        <leaf name="tx-bytes">
+          <type name="uint64"/>
+          <units name="Byte"/>
+          <description>
+            <text>All eth tatol Tx packets.(in bytes)</text>
+          </description>
+        </leaf>
+        <leaf name="rx-bytes">
+          <type name="uint64"/>
+          <units name="Byte"/>
+          <description>
+            <text>All eth tatol Rx packets.(in bytes)</text>
+          </description>
+        </leaf>
+        <leaf name="tx-data">
+          <type name="uint32"/>
+          <description>
+            <text>tx data packets</text>
+          </description>
+        </leaf>
+        <leaf name="tx-error">
+          <type name="uint32"/>
+          <description>
+            <text>tx error packets</text>
+          </description>
+        </leaf>
+        <leaf name="tx-drop">
+          <type name="uint32"/>
+          <description>
+            <text>tx drop packets</text>
+          </description>
+        </leaf>
+        <leaf name="rx-data">
+          <type name="uint32"/>
+          <description>
+            <text>rx data packets</text>
+          </description>
+        </leaf>
+        <leaf name="rx-error">
+          <type name="uint32"/>
+          <description>
+            <text>rx error packets</text>
+          </description>
+        </leaf>
+        <leaf name="rx-drop">
+          <type name="uint32"/>
+          <description>
+            <text>tx drop packets</text>
+          </description>
+        </leaf>
+      </list>
+    </container>
+  </container>
+</module>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:device-monitor="http://yang.dev.zyxel.com/ns/nebula/dev/device-monitor" xmlns:inet="urn:ietf:params:xml:ns:yang:ietf-inet-types" name="device-monitor">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/dev/device-monitor"/>
+  <prefix value="device-monitor"/>
+  <import module="ietf-inet-types">
+    <prefix value="inet"/>
+  </import>
+  <organization>
+    <text>ZyXEL Communications Corp.</text>
+  </organization>
+  <revision date="2023-08-01">
+    <description>
+      <text>Initial Version</text>
+    </description>
+  </revision>
+  <container name="device-monitor-data">
+    <config value="false"/>
+    <leaf name="epoch">
+      <description>
+        <text>The 64-bit Epoch time when the data is accessed</text>
+      </description>
+      <type name="uint64"/>
+    </leaf>
+    <list name="history">
+      <key value="detect-epoch"/>
+      <leaf name="detect-epoch">
+        <description>
+          <text>Detection timestamp</text>
+        </description>
+        <type name="uint64"/>
+      </leaf>
+      <list name="device">
+        <key value="ip"/>
+        <leaf name="ip">
+          <description>
+            <text>Device IP Address</text>
+          </description>
+          <type name="inet:ipv4-address"/>
+        </leaf>
+        <leaf name="live">
+          <description>
+            <text>Device live or dead</text>
+          </description>
+          <type name="boolean"/>
+        </leaf>
+        <leaf name="min-rtt">
+          <description>
+            <text>Minimum Round Trip Time</text>
+          </description>
+          <type name="decimal64">
+            <fraction-digits value="3"/>
+          </type>
+        </leaf>
+        <leaf name="max-rtt">
+          <description>
+            <text>Maxmum Round Trip Time</text>
+          </description>
+          <type name="decimal64">
+            <fraction-digits value="3"/>
+          </type>
+        </leaf>
+        <leaf name="avg-rtt">
+          <description>
+            <text>Average Round Trip Time</text>
+          </description>
+          <type name="decimal64">
+            <fraction-digits value="3"/>
+          </type>
+        </leaf>
+        <leaf name="loss-ratio">
+          <description>
+            <text>Packet lose ratio</text>
+          </description>
+          <type name="uint8"/>
+        </leaf>
+      </list>
+    </list>
+  </container>
+  <container name="device-monitor-config">
+    <leaf name="enable">
+      <description>
+        <text>Enable/Disable device monitor function</text>
+      </description>
+      <type name="boolean"/>
+    </leaf>
+    <leaf name="interval">
+      <description>
+        <text>Detection interval</text>
+      </description>
+      <type name="uint32"/>
+    </leaf>
+    <list name="device">
+      <key value="ip"/>
+      <leaf name="ip">
+        <description>
+          <text>Device IP address</text>
+        </description>
+        <type name="inet:ipv4-address"/>
+      </leaf>
+    </list>
+  </container>
+</module>

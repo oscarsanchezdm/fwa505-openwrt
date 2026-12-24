@@ -1,0 +1,9 @@
+Package: zyledctl
+Version: 1.0.0-1
+Depends: libc
+Source: package/opal/private/zyxel/zyledctl
+SourceName: zyledctl
+Section: utils
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 5315
+Description:  ZyXEL led control utility.

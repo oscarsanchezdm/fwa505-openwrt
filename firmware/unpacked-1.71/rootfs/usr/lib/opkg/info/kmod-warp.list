@@ -1,0 +1,3 @@
+/etc/modules-boot.d/60-warp
+/etc/modules.d/60-warp
+/lib/modules/4.19.205/mtk_warp.ko

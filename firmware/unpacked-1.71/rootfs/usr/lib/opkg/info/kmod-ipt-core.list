@@ -1,0 +1,15 @@
+/lib/modules/4.19.205/ipt_REJECT.ko
+/lib/modules/4.19.205/xt_time.ko
+/lib/modules/4.19.205/xt_multiport.ko
+/lib/modules/4.19.205/nf_log_common.ko
+/lib/modules/4.19.205/xt_TCPMSS.ko
+/lib/modules/4.19.205/xt_LOG.ko
+/lib/modules/4.19.205/xt_comment.ko
+/lib/modules/4.19.205/xt_limit.ko
+/etc/modules.d/ipt-core
+/lib/modules/4.19.205/xt_mark.ko
+/lib/modules/4.19.205/xt_mac.ko
+/lib/modules/4.19.205/nf_log_ipv4.ko
+/lib/modules/4.19.205/xt_tcpudp.ko
+/lib/modules/4.19.205/iptable_mangle.ko
+/lib/modules/4.19.205/iptable_filter.ko

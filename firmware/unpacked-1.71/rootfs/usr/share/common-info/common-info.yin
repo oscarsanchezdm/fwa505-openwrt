@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:ietf:params:xml:ns:yang:yin:1" xmlns:common-info="http://yang.dev.zyxel.com/ns/nebula/dev/common-info" xmlns:yang="urn:ietf:params:xml:ns:yang:ietf-yang-types" name="common-info">
+  <namespace uri="http://yang.dev.zyxel.com/ns/nebula/dev/common-info"/>
+  <prefix value="common-info"/>
+  <import module="ietf-yang-types">
+    <prefix value="yang"/>
+  </import>
+  <organization>
+    <text>ZyXEL Communications Corporation</text>
+  </organization>
+  <description>
+    <text>This module contains a collection of YANG definitions for
+a device's common information</text>
+  </description>
+  <revision date="2021-05-21">
+    <description>
+      <text>Initial revision.</text>
+    </description>
+  </revision>
+  <container name="common-info">
+    <config value="false"/>
+    <leaf name="software-platform">
+      <type name="enumeration">
+        <enum name="other"/>
+        <enum name="zynos"/>
+        <enum name="zld"/>
+        <enum name="wifi"/>
+        <enum name="openwrt"/>
+      </type>
+    </leaf>
+    <leaf name="software-version">
+      <type name="string"/>
+    </leaf>
+    <leaf name="product-model">
+      <type name="string"/>
+    </leaf>
+    <leaf name="serial-number">
+      <type name="string"/>
+    </leaf>
+    <leaf name="country-code">
+      <type name="string"/>
+    </leaf>
+    <leaf name="system-mac">
+      <type name="yang:mac-address"/>
+    </leaf>
+  </container>
+</module>

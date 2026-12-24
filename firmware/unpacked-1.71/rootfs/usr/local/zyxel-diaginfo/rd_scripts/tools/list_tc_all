@@ -1,0 +1,7 @@
+#!/bin/sh
+
+tc qdisc show | awk '{print $5}' | sort | uniq | \
+while read dev; do \
+	tools/list_tc $dev; \
+	echo; \
+done

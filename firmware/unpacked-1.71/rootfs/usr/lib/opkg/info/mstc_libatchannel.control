@@ -1,0 +1,9 @@
+Package: mstc_libatchannel
+Version: 1
+Depends: libc, libpthread
+Source: package/opal/private/zyxel/mstc_libatchannel
+SourceName: mstc_libatchannel
+Section: MSTC Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 7024
+Description:  This package contains an utility for MSTC Modem Management

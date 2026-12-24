@@ -1,0 +1,9 @@
+Package: dalcmd
+Version: 1.0-1
+Depends: libc, libzcfg_fe_dal
+Source: package/opal/private/zyxel/dalcmd
+SourceName: dalcmd
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 22739
+Description:  ZyXEL DAL Command Line

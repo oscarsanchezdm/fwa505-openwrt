@@ -1,0 +1,9 @@
+Package: zupnp
+Version: 1.0-1
+Depends: libc, libpthread, clinkc, libexpat, openssl-util, libuuid1, libzcfg_fe_tr98
+Source: package/opal/private/zyxel/zupnp
+SourceName: zupnp
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 24528
+Description:  Zyxel UPnP

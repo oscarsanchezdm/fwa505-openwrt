@@ -1,0 +1,10 @@
+Package: libql_at
+Version: 1.0-1
+Depends: libc, libpthread, libql_qlog, libql_mipc
+Source: package/quectel/libql_at
+SourceName: libql_at
+License: GPL-2.0
+Section: Quectel Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 12172
+Description:  This packge for libql_at

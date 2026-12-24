@@ -1,0 +1,20 @@
+Package: libmosquitto-ssl
+Version: 1.6.9-1
+Depends: libc, libpthread, librt, libcares, libzcfg_fe_schema, libopenssl1, libpthread
+Provides: libmosquitto
+Source: package/net/mosquitto
+SourceName: libmosquitto-ssl
+License: BSD-3-Clause
+LicenseFiles: LICENSE.txt
+Section: libs
+Require-User: mosquitto=200:mosquitto=200
+Maintainer: Karl Palsson <karlp@etactica.com>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 43918
+Description:  Library required for mosquitto's command line client tools, also for
+ use by any third party software that wants to communicate with a
+ mosquitto server.
+ 
+ Should be useable for communicating with any MQTT v3.1/3.1.1 compatible
+ server, such as IBM's RSMB, in addition to Mosquitto
+ This package is built with SSL support

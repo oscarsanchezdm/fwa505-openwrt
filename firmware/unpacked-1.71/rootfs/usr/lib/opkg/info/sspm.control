@@ -1,0 +1,9 @@
+Package: sspm
+Version: 1.0
+Depends: libc
+Source: package/mtk/firmware/tinysys/sspm_img_mt6890
+SourceName: sspm
+Section: opt
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 105
+Description:  secondary spm

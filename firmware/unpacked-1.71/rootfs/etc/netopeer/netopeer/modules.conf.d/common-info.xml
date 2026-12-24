@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<device>
+	<name>common-info</name>
+	<data-models>
+		<model-main>
+			<path>/usr/share/common-info/common-info.yin</path>
+			<transapi>/usr/lib/libcommon-info.so</transapi>
+		</model-main>
+	</data-models>
+	<repo>
+		<type>file</type>
+		<path>/var/netopeer/netopeer/common-info.xml</path>
+	</repo>
+</device>

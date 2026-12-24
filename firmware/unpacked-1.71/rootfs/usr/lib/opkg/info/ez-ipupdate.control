@@ -1,0 +1,9 @@
+Package: ez-ipupdate
+Version: 3.0.11b8-8
+Depends: libc, libopenssl1
+Source: package/opal/public/gplv2/ez-ipupdate
+SourceName: ez-ipupdate
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 42693
+Description:  Dynamic DNS services client

@@ -1,0 +1,9 @@
+Package: libzcfg_fe_tr98
+Version: 1.0-1
+Depends: libc
+Source: package/opal/public/zyxel/libzcfg_fe_tr98
+SourceName: libzcfg_fe_tr98
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 230604
+Description:  ZyXEL Configuration Management Frontend TR-098 Data Model Access Library

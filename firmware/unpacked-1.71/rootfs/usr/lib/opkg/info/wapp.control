@@ -1,0 +1,9 @@
+Package: wapp
+Version: 1.0
+Depends: libc, libkvcutil, libopenssl1
+Source: package/mtk/system/wlan_daemon/wappd
+SourceName: wapp
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 349638
+Description:  wifi app daemon

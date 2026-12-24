@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<device>
+	<name>trouble-shooting</name>
+	<data-models>
+		<model-main>
+			<path>/usr/share/trouble-shooting/trouble-shooting.yin</path>
+			<transapi>/usr/lib/libtrouble-shooting.so</transapi>
+		</model-main>
+	</data-models>
+	<repo>
+		<type>file</type>
+		<path>/var/netopeer/netopeer/trouble-shooting.xml</path>
+	</repo>
+</device>

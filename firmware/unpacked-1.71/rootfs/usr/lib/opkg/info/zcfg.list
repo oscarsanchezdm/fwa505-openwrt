@@ -1,0 +1,8 @@
+/etc/zcfg_paramName.bin
+/etc/zcfg_schema.tar.gz
+/etc/zcfg_defaultStr.bin
+/etc/rom_convert
+/etc/sysconfig.tar.gz
+/etc/rc3.d/S01dbgFlag_check
+/etc/init.d/dbgFlag_check.sh
+/etc/zcfg_objName.bin

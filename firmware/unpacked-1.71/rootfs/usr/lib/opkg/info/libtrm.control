@@ -1,0 +1,9 @@
+Package: libtrm
+Version: 1.0
+Depends: libc, libpthread
+Source: package/mtk/libs/libtrm
+SourceName: libtrm
+Section: libs
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 2960
+Description:  Telephony Recovery Mechanism (TRM) library

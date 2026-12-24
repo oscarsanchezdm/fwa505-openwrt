@@ -1,0 +1,9 @@
+Package: zyMultiboot
+Version: 2.0.0
+Depends: libc
+Source: package/opal/private/zyxel/zyMultiboot
+SourceName: zyMultiboot
+Section: utils
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 11288
+Description:  ZYXEL Multiboot Tool

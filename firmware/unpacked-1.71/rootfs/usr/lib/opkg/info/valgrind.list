@@ -1,0 +1,14 @@
+/usr/bin/valgrind-listener
+/usr/lib/valgrind/64bit-core-valgrind-s2.xml
+/usr/bin/valgrind-di-server
+/usr/lib/valgrind/default.supp
+/usr/lib/valgrind/64bit-linux-valgrind-s1.xml
+/usr/bin/valgrind
+/usr/lib/valgrind/64bit-linux-valgrind-s2.xml
+/usr/lib/valgrind/64bit-core.xml
+/usr/lib/valgrind/vgpreload_memcheck-arm64-linux.so
+/usr/lib/valgrind/64bit-linux.xml
+/usr/lib/valgrind/none-arm64-linux
+/usr/lib/valgrind/memcheck-arm64-linux
+/usr/lib/valgrind/vgpreload_core-arm64-linux.so
+/usr/lib/valgrind/64bit-core-valgrind-s1.xml

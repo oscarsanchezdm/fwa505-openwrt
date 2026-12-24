@@ -1,0 +1,9 @@
+Package: dd-nand
+Version: 1.0-1
+Depends: libc, libubox20191228, libnandapi
+Source: package/mtk/utils/dd-nand
+SourceName: dd-nand
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 3444
+Description:  DD for NAND

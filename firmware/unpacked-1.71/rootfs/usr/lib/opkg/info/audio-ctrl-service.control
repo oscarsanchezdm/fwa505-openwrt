@@ -1,0 +1,9 @@
+Package: audio-ctrl-service
+Version: 1
+Depends: libc, libstdcpp6, alsa-lib, libsamplerate, libaudioparamparser, libspeech_drv, libmodemafectrl, libxml2, libmtk_audio_mixer_ctrl
+Source: package/mtk/system/audio/audio-ctrl-service
+SourceName: audio-ctrl-service
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 14055
+Description:  An program to query info from audio ctrl service

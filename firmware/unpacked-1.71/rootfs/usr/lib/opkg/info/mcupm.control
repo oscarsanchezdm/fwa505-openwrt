@@ -1,0 +1,9 @@
+Package: mcupm
+Version: 1.0
+Depends: libc
+Source: package/mtk/firmware/tinysys/mcupm_img_mt6890
+SourceName: mcupm
+Section: opt
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 105
+Description:  MT6880/MT6890 mcupm

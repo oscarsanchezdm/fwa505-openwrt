@@ -1,0 +1,4 @@
+/sbin/usb-getbridgename.sh
+/sbin/zhotplugd
+/sbin/usb-hotplug-trigger.sh
+/sbin/usb-hotplug.sh

@@ -1,0 +1,11 @@
+Package: libpng
+Version: 1.6.37-3
+Depends: libc, zlib
+Source: package/libs/libpng
+SourceName: libpng
+License: Libpng GPL-2.0-or-later BSD-3-Clause
+Section: libs
+Maintainer: Jo-Philipp Wich <jo@mein.io>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 97418
+Description:  A PNG format files handling library

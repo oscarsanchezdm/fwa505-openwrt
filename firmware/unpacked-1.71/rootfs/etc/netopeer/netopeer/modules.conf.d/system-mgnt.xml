@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<device>
+	<name>system-mgnt</name>
+	<data-models>
+		<model-main>
+			<path>/usr/share/system-mgnt/system-mgnt.yin</path>
+			<transapi>/usr/lib/libsystem-mgnt.so</transapi>
+		</model-main>
+	</data-models>
+	<repo>
+		<type>file</type>
+		<path>/var/netopeer/netopeer/system-mgnt.xml</path>
+	</repo>
+</device>

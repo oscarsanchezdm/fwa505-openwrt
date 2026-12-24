@@ -1,0 +1,9 @@
+Package: ql-slic
+Version: 1.0-1
+Depends: libc, mipc, librt, audio-ctrl-service, alsa-lib, libmtk_audio_mixer_ctrl, libql_qlog
+Source: package/quectel/telephony/ql-slic
+SourceName: ql-slic
+Section: Quectel Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 77361
+Description:  SLIC Adaptation Service Program

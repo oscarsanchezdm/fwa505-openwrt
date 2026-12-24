@@ -1,0 +1,15 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2006-2011 OpenWrt.org
+
+STOP=1
+
+## For GCF FT test case
+##
+##  (stop) eUC-1.1.5 Combined Attach / Detach 
+##    DUT does not send detach request at reboot/restart period.
+
+stop() {
+	echo "Send detach request ###..." > /dev/console
+	/usr/bin/mipc_wan_cli --at_cmd AT+CFUN=0 > /dev/console
+}
+

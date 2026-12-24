@@ -1,0 +1,14 @@
+/lib/modules/4.19.205/ebt_mark_m.ko
+/etc/modules.d/ebtables
+/lib/modules/4.19.205/ebt_pkttype.ko
+/lib/modules/4.19.205/ebt_mark.ko
+/lib/modules/4.19.205/ebtable_filter.ko
+/lib/modules/4.19.205/ebt_stp.ko
+/lib/modules/4.19.205/ebtables.ko
+/lib/modules/4.19.205/ebtable_nat.ko
+/lib/modules/4.19.205/ebt_redirect.ko
+/lib/modules/4.19.205/ebt_limit.ko
+/lib/modules/4.19.205/ebtable_broute.ko
+/lib/modules/4.19.205/ebt_among.ko
+/lib/modules/4.19.205/ebt_vlan.ko
+/lib/modules/4.19.205/ebt_802_3.ko

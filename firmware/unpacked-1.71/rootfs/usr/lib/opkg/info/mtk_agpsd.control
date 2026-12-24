@@ -1,0 +1,9 @@
+Package: mtk_agpsd
+Version: 1.0-1
+Depends: libc, libstdcpp6, libopenssl1, mipc, libjson-c, libcares
+Source: package/mtk/system/connectivity/agps_bin_mt6890
+SourceName: mtk_agpsd
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 1024088
+Description:  MTK AGPS daemon

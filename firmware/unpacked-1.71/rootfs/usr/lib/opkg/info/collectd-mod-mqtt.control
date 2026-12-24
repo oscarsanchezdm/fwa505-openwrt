@@ -1,0 +1,10 @@
+Package: collectd-mod-mqtt
+Version: 5.11.0-1
+Depends: libc, collectd, libmosquitto
+Source: package/utils/collectd
+SourceName: collectd-mod-mqtt
+Section: utils
+Maintainer: Jo-Philipp Wich <jo@mein.io>, Hannu Nyman <hannu.nyman@iki.fi>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 6211
+Description:  transmit data with MQTT plugin

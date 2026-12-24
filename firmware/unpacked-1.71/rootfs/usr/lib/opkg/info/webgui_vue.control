@@ -1,0 +1,9 @@
+Package: webgui_vue
+Version: 1.0-1
+Depends: libc
+Source: package/opal/private/zyxel/webgui_vue
+SourceName: webgui_vue
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 1930420
+Description:  ZyXEL vue GUI

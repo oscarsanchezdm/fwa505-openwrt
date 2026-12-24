@@ -1,0 +1,11 @@
+Package: luci-proto-mipc
+Version: 1.0-1
+Depends: libc
+Source: package/mtk/network/utils/mipc-wan-luci
+SourceName: luci-proto-mipc
+License: GPLv2
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 4957
+Description:  MIPC protocol handler for netifd.
+ End user can control MediaTek cellular data connection via this WEB UI.

@@ -1,0 +1,10 @@
+Package: trace-cmd-extra
+Version: v2.6.1-1
+Depends: libc
+Source: package/devel/trace-cmd
+SourceName: trace-cmd-extra
+License: GPL-2.0
+Section: devel
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 13053
+Description:  Extra plugins for trace-cmd

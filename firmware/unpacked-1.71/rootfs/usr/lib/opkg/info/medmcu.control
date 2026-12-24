@@ -1,0 +1,9 @@
+Package: medmcu
+Version: 1
+Depends: libc
+Source: package/mtk/firmware/tinysys/medmcu
+SourceName: medmcu
+Section: opt
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 105
+Description:  M80 MED-MCU is a CPU offload SW module to handle packet forwarding between Frame Engine and DPMAIF

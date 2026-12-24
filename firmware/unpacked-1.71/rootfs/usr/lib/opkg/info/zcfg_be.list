@@ -1,0 +1,5 @@
+/etc/init.d/smbd.sh
+/etc/init.d/radvd.sh
+/etc/samba/smb.conf
+/lib/private/libzcfg_be.so
+/usr/sbin/safe.sh

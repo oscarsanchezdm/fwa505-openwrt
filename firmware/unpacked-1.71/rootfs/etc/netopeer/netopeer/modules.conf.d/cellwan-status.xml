@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<device>
+	<name>cellwan-status</name>
+	<data-models>
+		<model-main>
+			<path>/usr/share/cellwan-status/cellwan-status.yin</path>
+			<transapi>/usr/lib/libcellwan-status.so</transapi>
+		</model-main>
+	</data-models>
+	<repo>
+		<type>file</type>
+		<path>/var/netopeer/netopeer/cellwan-status.xml</path>
+	</repo>
+</device>

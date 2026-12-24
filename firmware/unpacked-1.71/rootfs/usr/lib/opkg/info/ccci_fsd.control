@@ -1,0 +1,10 @@
+Package: ccci_fsd
+Version: 1
+Depends: libc, mtk_nvram, libubox20191228
+Source: package/mtk/system/ccci_fsd
+SourceName: ccci_fsd
+Section: sys
+Maintainer: Yanjie Jiang <yanjie.jiang@mediatek.com>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 26925
+Description:  This package for md fsd access.

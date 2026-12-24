@@ -1,0 +1,10 @@
+Package: alsa-utils-tests
+Version: 1.1.7-1
+Depends: libc, alsa-lib, libpthread
+Source: package/sound/alsa-utils
+SourceName: alsa-utils-tests
+Section: sound
+Maintainer: Ted Hess <thess@kitschensync.net>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 896094
+Description:  ALSA utilities test data (adds ~1.3M to image)

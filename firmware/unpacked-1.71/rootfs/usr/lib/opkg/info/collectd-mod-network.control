@@ -1,0 +1,10 @@
+Package: collectd-mod-network
+Version: 5.11.0-1
+Depends: libc, collectd
+Source: package/utils/collectd
+SourceName: collectd-mod-network
+Section: utils
+Maintainer: Jo-Philipp Wich <jo@mein.io>, Hannu Nyman <hannu.nyman@iki.fi>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 16580
+Description:  network input/output plugin

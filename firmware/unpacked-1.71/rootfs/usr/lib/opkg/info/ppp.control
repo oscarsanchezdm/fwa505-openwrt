@@ -1,0 +1,10 @@
+Package: ppp
+Version: 2.4.3-3
+Depends: libc, libjson-c, libzcfg_msg, kmod-ppp, libzlog, libzos, libopenssl1
+Source: package/opal/public/gplv2/ppp
+SourceName: ppp
+Section: net
+Maintainer: Jo-Philipp Wich <xm@subsignal.org>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 122799
+Description:  This package contains the PPP (Point-to-Point Protocol) daemon.

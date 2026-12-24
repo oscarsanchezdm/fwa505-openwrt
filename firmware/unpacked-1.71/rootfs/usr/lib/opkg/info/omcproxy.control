@@ -1,0 +1,11 @@
+Package: omcproxy
+Version: 2018-12-14-722151f0-9
+Depends: libc, libubox20191228, libubus20210603
+Source: package/network/services/omcproxy
+SourceName: omcproxy
+License: Apache-2.0
+Section: net
+Maintainer: Steven Barth <cyrus@openwrt.org>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 19217
+Description:  IGMPv3 and MLDv2 Multicast Proxy

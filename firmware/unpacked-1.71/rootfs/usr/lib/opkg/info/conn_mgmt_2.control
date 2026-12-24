@@ -1,0 +1,9 @@
+Package: conn_mgmt_2
+Version: 1
+Depends: libc, zcfg, mipc, libjson-c, libpthread, libzcfg_fe_rdm_struct, libzcfg_fe_rdm_string, libzcfg_fe_rdm_access, libzcfg_fe_schema, libzcfg_msg, libzcmd_tool, libzyutil
+Source: package/opal/private/zyxel/conn_mgmt_2
+SourceName: conn_mgmt_2
+Section: MSTC Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 132878
+Description:  This package contains an utility for Connection Manager

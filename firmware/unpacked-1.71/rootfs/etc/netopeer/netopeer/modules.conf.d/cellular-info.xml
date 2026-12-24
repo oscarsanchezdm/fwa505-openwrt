@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<device>
+	<name>cellular-info</name>
+	<data-models>
+		<model-main>
+			<path>/usr/share/cellular-info/cellular-info.yin</path>
+			<transapi>/usr/lib/libcellular-info.so</transapi>
+		</model-main>
+	</data-models>
+	<repo>
+		<type>file</type>
+		<path>/var/netopeer/netopeer/cellular-info.xml</path>
+	</repo>
+</device>

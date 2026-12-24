@@ -1,0 +1,14 @@
+#!/bin/sh
+
+case "$1" in
+        start)
+		echo "Disable IMS ###..." > /dev/console
+		/usr/bin/mipc_wan_cli --at_cmd AT+EIMSCFG=0,0,0,0,0,0 > /dev/console
+                exit 0
+                ;;
+        *)
+                echo "$0: unrecognized option $1"
+                exit 1
+                ;;
+esac
+

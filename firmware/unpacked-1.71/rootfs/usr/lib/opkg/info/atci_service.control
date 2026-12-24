@@ -1,0 +1,9 @@
+Package: atci_service
+Version: 1.0-1
+Depends: libc, libstdcpp6, mipc
+Source: package/mtk/system/atci_service
+SourceName: atci_service
+Section: sys
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 27650
+Description:  This package for USB at command.

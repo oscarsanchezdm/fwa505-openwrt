@@ -1,0 +1,9 @@
+Package: zybtnchk
+Version: 1.0.0-1
+Depends: libc, zcfg, libjson-c, libzcfg_fe_rdm_access, libzcfg_fe_rdm_string, libzcmd_tool, libzcfg_fe_rdm_struct
+Source: package/opal/private/zyxel/zybtnchk
+SourceName: zybtnchk
+Section: utils
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 7725
+Description:  ZyXEL tool for check button state.

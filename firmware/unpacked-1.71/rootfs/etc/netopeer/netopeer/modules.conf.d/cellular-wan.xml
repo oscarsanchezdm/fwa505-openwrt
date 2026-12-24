@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<device>
+	<name>cellular-wan</name>
+	<data-models>
+		<model-main>
+			<path>/usr/share/cellular-wan/cellular-wan.yin</path>
+			<transapi>/usr/lib/libcellular-wan.so</transapi>
+		</model-main>
+	</data-models>
+	<repo>
+		<type>file</type>
+		<path>/var/netopeer/netopeer/cellular-wan.xml</path>
+	</repo>
+</device>

@@ -1,0 +1,4 @@
+/usr/lib/libspeech_dmn.so
+/usr/lib/libspeech_drv.so
+/usr/lib/libspeechparser_vendor.so
+/usr/bin/speech_daemon

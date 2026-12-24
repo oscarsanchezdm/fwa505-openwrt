@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<device>
+	<name>sta-mgnt</name>
+	<data-models>
+		<model-main>
+			<path>/usr/share/sta-mgnt/sta-mgnt.yin</path>
+			<transapi>/usr/lib/libsta-mgnt.so</transapi>
+		</model-main>
+	</data-models>
+	<repo>
+		<type>file</type>
+		<path>/var/netopeer/netopeer/sta-mgnt.xml</path>
+	</repo>
+</device>

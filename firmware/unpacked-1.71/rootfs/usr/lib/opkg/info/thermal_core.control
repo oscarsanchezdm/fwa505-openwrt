@@ -1,0 +1,9 @@
+Package: thermal_core
+Version: 1.0-1
+Depends: libc, mipc
+Source: package/mtk/system/thermal_core_mt6890
+SourceName: thermal_core
+Section: sys
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 17712
+Description:  This package is a daemon for thermal monitoring and policy change.

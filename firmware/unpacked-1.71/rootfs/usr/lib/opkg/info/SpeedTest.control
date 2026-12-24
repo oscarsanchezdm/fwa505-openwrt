@@ -1,0 +1,9 @@
+Package: SpeedTest
+Version: 1.0-1
+Depends: libc, libpthread, libzcfg_fe_rdm_struct, libzyutil, libzcfg_msg, libzcfg_fe_rdm_access, zcmd
+Source: package/opal/private/zyxel/SpeedTest
+SourceName: SpeedTest
+Section: net
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 10510
+Description:  Speed test between internet and gateway

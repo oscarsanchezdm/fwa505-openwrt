@@ -1,0 +1,9 @@
+Package: logrotate
+Version: 3.7.1-1
+Depends: libc, libpopt0
+Source: package/opal/public/gplv2/logrotate
+SourceName: logrotate
+Section: base
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 15965
+Description:  Utility which generates a lot of log files

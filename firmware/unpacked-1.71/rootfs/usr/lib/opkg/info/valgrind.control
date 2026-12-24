@@ -1,0 +1,16 @@
+Package: valgrind
+Version: 3.15.0-1
+Depends: libc, libpthread, librt
+Source: package/devel/valgrind
+SourceName: valgrind
+License: GPL-2.0+
+Section: devel
+Maintainer: Felix Fietkau <nbd@nbd.name>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 1433798
+Description:  Valgrind is an award-winning suite of tools for debugging and
+ profiling Linux programs. With the tools that come with Valgrind,
+ you can automatically detect many memory management and threading
+ bugs, avoiding hours of frustrating bug-hunting, making your
+ programs more stable. You can also perform detailed profiling,
+ to speed up and reduce memory use of your programs.

@@ -1,0 +1,9 @@
+Package: libdtmf_detect
+Version: 1
+Depends: libc, alsa-lib
+Source: package/mtk/system/audio/libdtmf_detect
+SourceName: libdtmf_detect
+Section: MTK Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 6225
+Description:  An program to detect DTMF

@@ -1,0 +1,30 @@
+#!/bin/sh /etc/rc.common
+
+START=11
+
+CONFIG="zcfg_config.json"
+
+start() {
+	## Get current timezone setting from zcfg. 
+	if [ -f /xdata/zcfg_config.json ]; then
+		cp /xdata/zcfg_config.json .
+	else
+		tar -xzf /rom/etc/sysconfig.tar.gz zcfg_config.json
+	fi
+	
+	TIMEZONE=`grep "LocalTimeZone" $CONFIG | awk -F "\"" '{print $4}' | sed 's/\\\\//g'`
+	
+	if [ "$TIMEZONE" == "" ]; then
+		echo "No available timezone, use UTC" > /dev/kmsg
+	fi
+
+	echo "Adjust default timezone to [$TIMEZONE]" > /dev/kmsg
+
+	uci set system.@system[0].timezone=$TIMEZONE
+	uci commit
+	
+	echo $TIMEZONE > /tmp/TZ
+	date -k
+	
+	rm $CONFIG
+}

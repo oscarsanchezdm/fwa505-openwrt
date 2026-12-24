@@ -1,0 +1,9 @@
+Package: libql_qlog
+Version: 1.0-1
+Depends: libc, libuci20130104
+Source: package/quectel/libql_qlog
+SourceName: libql_qlog
+Section: Quectel Properties
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 2137
+Description:  libql_qlog program

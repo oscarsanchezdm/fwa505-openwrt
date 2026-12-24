@@ -1,0 +1,9 @@
+Package: libmapd
+Version: 1.0
+Depends: libc
+Source: package/mtk/libs/wlan_daemon/libmapd
+SourceName: libmapd
+Section: libs
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 10547
+Description:  mtk mapd library

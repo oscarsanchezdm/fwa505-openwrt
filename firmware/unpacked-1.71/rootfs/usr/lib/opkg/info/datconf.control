@@ -1,0 +1,10 @@
+Package: datconf
+Version: 1
+Depends: libc, kvcedit
+Source: package/mtk/libs/datconf
+SourceName: datconf
+Section: MTK Properties
+Maintainer: Weijie Gao <weijie.gao@mediatek.com>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 6346
+Description:  Utility for editing dat files used by MediaTek Wi-Fi drivers

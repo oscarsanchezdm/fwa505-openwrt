@@ -1,0 +1,10 @@
+#!/bin/sh
+
+MODELNANE=`sys atsh | grep "Product Model " | awk 'BEGIN {FS=": "} {print $2}'`
+
+if [ "$MODELNANE" != "FWA505" ]
+then
+	printf '\x01' | dd of=/tmp/.xinfo bs=1 seek=117 count=1 conv=notrunc
+	/bin/sys atpm "FWA505"
+	sys atsf
+fi

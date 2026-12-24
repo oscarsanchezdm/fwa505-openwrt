@@ -1,0 +1,10 @@
+Package: collectd-mod-memory
+Version: 5.11.0-1
+Depends: libc, collectd
+Source: package/utils/collectd
+SourceName: collectd-mod-memory
+Section: utils
+Maintainer: Jo-Philipp Wich <jo@mein.io>, Hannu Nyman <hannu.nyman@iki.fi>
+Architecture: aarch64_cortex-a55_neon-vfpv4
+Installed-Size: 3291
+Description:  physical memory usage input plugin
